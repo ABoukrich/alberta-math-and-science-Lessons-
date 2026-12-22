@@ -1,4 +1,4 @@
-// Shared Week-by-Week, Day-by-Day Digital Textbook Engine (TTS + KaTeX + Pictorial Models)
+// Shared Week-by-Week Digital Textbook Engine (TTS without dates + KaTeX + 3D Visuals + Visual Red-Bar Equation Stepper)
 (function () {
   const data = window.LESSON_DATA;
   if (!data) {
@@ -8,7 +8,6 @@
 
   document.title = data.title;
 
-  // --- Load KaTeX for textbook math symbols ---
   function loadKaTeX(callback) {
     if (window.renderMathInElement) { callback(); return; }
     const css = document.createElement("link");
@@ -41,6 +40,71 @@
       }
     });
   }
+
+  // Inject CSS for 3D pictorial models & equation stage
+  const extraStyle = document.createElement("style");
+  extraStyle.textContent = `
+    .eq-stage {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      margin: 0.75rem 0;
+      text-align: center;
+      font-size: 1.45rem;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .eq-history-line {
+      font-size: 1.15rem;
+      color: #64748b;
+      opacity: 0.85;
+    }
+    .eq-current-line {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #1e1b4b;
+      animation: fadeSlide 0.25s ease;
+    }
+    .visual-3d-wrap {
+      background: radial-gradient(circle at 50% 25%, #ffffff 0%, #e2e8f0 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 1.25rem 1rem;
+      margin: 1rem 0;
+      text-align: center;
+      box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255,255,255,0.9);
+      perspective: 700px;
+    }
+    .cancel-red {
+      position: relative;
+      display: inline-block;
+      color: #1e293b;
+      padding: 0 2px;
+    }
+    .cancel-red::after {
+      content: "";
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      top: 50%;
+      height: 3.5px;
+      background: #ef4444;
+      border-radius: 2px;
+      transform: rotate(-18deg);
+      box-shadow: 0 1px 2px rgba(239, 68, 68, 0.35);
+    }
+    .op-red {
+      color: #dc2626;
+      font-weight: 800;
+    }
+  `;
+  document.head.appendChild(extraStyle);
 
   const tabs = [
     { id: "learn", label: "📘 1. Daily Lessons" },
@@ -80,7 +144,7 @@
       .replace(/\\le/g, "less than or equal to")
       .replace(/\\times/g, "times")
       .replace(/\\div/g, "divided by")
-      .replace(/\\rightarrow/g, "which gives")
+      .replace(/\\rightarrow/g, "gives")
       .replace(/\\ne/g, "is not equal to")
       .replace(/\$/g, "")
       .replace(/\s+/g, " ")
@@ -201,10 +265,10 @@
           ${d.keyRule ? `<div class="key-rule"><strong>💡 Key Rule:</strong> ${d.keyRule}</div>` : ""}
 
           ${d.visual ? `
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;margin:1rem 0;text-align:center;">
-              <div style="font-size:0.8rem;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:0.5rem;">👁️ Pictorial Model</div>
+            <div class="visual-3d-wrap">
+              <div style="font-size:0.78rem;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.6rem;">🧊 3D Visual Model</div>
               ${d.visual}
-              ${d.visualCaption ? `<p style="margin:0.5rem 0 0;font-size:0.88rem;color:#475569;">${d.visualCaption}</p>` : ""}
+              ${d.visualCaption ? `<p style="margin:0.65rem 0 0;font-size:0.9rem;color:#334155;">${d.visualCaption}</p>` : ""}
             </div>
           ` : ""}
 
@@ -212,10 +276,11 @@
             <div class="example-box">
               <div class="example-title">
                 <span>✏️ Example ${ei + 1}: ${ex.prompt}</span>
-                <span class="math-eq">${ex.equation}</span>
               </div>
-              <ul class="step-list" id="steps-${di}-${ei}"></ul>
-              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
+              <div class="eq-stage" id="stage-${di}-${ei}">
+                <div class="eq-current-line">${ex.equation}</div>
+              </div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;">
                 <button class="btn-action" id="next-${di}-${ei}">Show Next Step →</button>
                 <button class="btn-secondary" id="reset-${di}-${ei}">Reset</button>
               </div>
@@ -239,36 +304,46 @@
 
     bindWeekSelector(el);
 
+    // TTS reads topic, explanation, and keyRule — NEVER the date
     el.querySelectorAll("[data-day-tts]").forEach(btn => {
       btn.addEventListener("click", () => {
         const d = week.days[Number(btn.dataset.dayTts)];
-        speakText(`${d.day}: ${d.topic}. ${d.explanation}. ${d.keyRule || ""}`, btn);
+        speakText(`${d.topic}. ${d.explanation}. ${d.keyRule || ""}`, btn);
       });
     });
 
+    // Visual Equation Stepper: transforms right on the original equation with red bars
     week.days.forEach((d, di) => {
       (d.examples || []).forEach((ex, ei) => {
         let shown = 0;
-        const list = document.getElementById(`steps-${di}-${ei}`);
+        const stage = document.getElementById(`stage-${di}-${ei}`);
         const nextBtn = document.getElementById(`next-${di}-${ei}`);
         const resetBtn = document.getElementById(`reset-${di}-${ei}`);
+
         nextBtn.addEventListener("click", () => {
           if (shown < ex.steps.length) {
-            const li = document.createElement("li");
-            li.className = "step-item";
-            li.innerHTML = `<strong>Step ${shown + 1}:</strong> ${ex.steps[shown]}`;
-            list.appendChild(li);
-            renderMath(li);
+            const prevCurrent = stage.querySelector(".eq-current-line");
+            if (prevCurrent) {
+              prevCurrent.classList.remove("eq-current-line");
+              prevCurrent.classList.add("eq-history-line");
+            }
+            const nextLine = document.createElement("div");
+            nextLine.className = "eq-current-line";
+            nextLine.innerHTML = ex.steps[shown];
+            stage.appendChild(nextLine);
+            renderMath(nextLine);
             shown++;
             if (shown === ex.steps.length) {
-              nextBtn.textContent = "✓ All Steps Shown";
+              nextBtn.textContent = "✓ Solved";
               nextBtn.disabled = true;
             }
           }
         });
+
         resetBtn.addEventListener("click", () => {
           shown = 0;
-          list.innerHTML = "";
+          stage.innerHTML = `<div class="eq-current-line">${ex.equation}</div>`;
+          renderMath(stage);
           nextBtn.textContent = "Show Next Step →";
           nextBtn.disabled = false;
         });
