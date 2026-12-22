@@ -1,4 +1,4 @@
-// Shared Modern Lesson Engine with Built-In Text-to-Speech Reader + KaTeX Math Rendering
+// Shared Week-by-Week, Day-by-Day Digital Textbook Engine (TTS + KaTeX + Pictorial Models)
 (function () {
   const data = window.LESSON_DATA;
   if (!data) {
@@ -8,12 +8,9 @@
 
   document.title = data.title;
 
-  // --- Load KaTeX for real textbook math symbols ---
+  // --- Load KaTeX for textbook math symbols ---
   function loadKaTeX(callback) {
-    if (window.renderMathInElement) {
-      callback();
-      return;
-    }
+    if (window.renderMathInElement) { callback(); return; }
     const css = document.createElement("link");
     css.rel = "stylesheet";
     css.href = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css";
@@ -46,21 +43,21 @@
   }
 
   const tabs = [
-    { id: "learn", label: "📘 1. Learn & Examples" },
+    { id: "learn", label: "📘 1. Daily Lessons" },
     { id: "lab", label: "🧪 2. Interactive Lab" },
     { id: "vocab", label: "🗣️ 3. Vocabulary" },
-    { id: "quiz", label: "✅ 4. Practice Quiz" }
+    { id: "quiz", label: "✅ 4. Weekly Quiz" }
   ];
 
   let activeTab = "learn";
+  let activeWeek = 0;
   let speechRate = 1.0;
   let activeTtsBtn = null;
+  const hasWeeks = Array.isArray(data.weeks) && data.weeks.length > 0;
   const progressKey = data.storageKey || "default_lesson_progress";
 
   function stopSpeech() {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     if (activeTtsBtn) {
       activeTtsBtn.classList.remove("speaking");
       activeTtsBtn.innerHTML = "🔊 Listen";
@@ -73,13 +70,9 @@
       alert("Sorry, your browser does not support Text-to-Speech.");
       return;
     }
-    if (activeTtsBtn === btn) {
-      stopSpeech();
-      return;
-    }
+    if (activeTtsBtn === btn) { stopSpeech(); return; }
     stopSpeech();
 
-    // Clean LaTeX symbols for smoother speech reading
     const clean = text
       .replace(/<[^>]*>/g, " ")
       .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "$1 over $2")
@@ -87,6 +80,8 @@
       .replace(/\\le/g, "less than or equal to")
       .replace(/\\times/g, "times")
       .replace(/\\div/g, "divided by")
+      .replace(/\\rightarrow/g, "which gives")
+      .replace(/\\ne/g, "is not equal to")
       .replace(/\$/g, "")
       .replace(/\s+/g, " ")
       .trim();
@@ -94,11 +89,9 @@
     const utter = new SpeechSynthesisUtterance(clean);
     utter.rate = speechRate;
     utter.lang = "en-CA";
-
     btn.classList.add("speaking");
     btn.innerHTML = "⏹ Stop";
     activeTtsBtn = btn;
-
     utter.onend = () => stopSpeech();
     utter.onerror = () => stopSpeech();
     window.speechSynthesis.speak(utter);
@@ -145,9 +138,7 @@
       </main>
     `;
 
-    document.getElementById("ttsRate").addEventListener("change", (e) => {
-      speechRate = Number(e.target.value);
-    });
+    document.getElementById("ttsRate").addEventListener("change", (e) => { speechRate = Number(e.target.value); });
     document.getElementById("globalStopBtn").addEventListener("click", stopSpeech);
 
     if (saved && saved.includes("/")) {
@@ -156,10 +147,7 @@
     }
 
     document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeTab = btn.dataset.tab;
-        render();
-      });
+      btn.addEventListener("click", () => { activeTab = btn.dataset.tab; render(); });
     });
 
     const content = document.getElementById("content");
@@ -167,76 +155,144 @@
     if (activeTab === "lab") renderLab(content);
     if (activeTab === "vocab") renderVocab(content);
     if (activeTab === "quiz") renderQuiz(content);
-
     renderMath(content);
   }
 
+  function weekSelectorHTML() {
+    if (!hasWeeks) return "";
+    return `
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.1rem;">
+        ${data.weeks.map((w, wi) => `
+          <button class="${wi === activeWeek ? "btn-action" : "btn-secondary"}" data-week="${wi}" style="margin:0;">
+            ${w.label}
+          </button>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function bindWeekSelector(el) {
+    el.querySelectorAll("[data-week]").forEach(btn => {
+      btn.addEventListener("click", () => { activeWeek = Number(btn.dataset.week); render(); });
+    });
+  }
+
   function renderLearn(el) {
-    el.innerHTML = data.sections.map((s, si) => `
-      <section class="card">
-        <div class="card-header">
-          <div>
-            ${s.days ? `<span class="day-tag">${s.days}</span>` : ""}
-            <h2>${s.heading}</h2>
-          </div>
-          <button class="btn-tts" data-tts-idx="${si}">🔊 Listen</button>
-        </div>
-
-        <p>${s.body}</p>
-
-        ${s.keyRule ? `<div class="key-rule"><strong>💡 Key Rule:</strong> ${s.keyRule}</div>` : ""}
-
-        ${s.example ? `
-          <div class="example-box">
-            <div class="example-title">
-              <span>✏️ Worked Example: ${s.example.prompt}</span>
-              <span class="math-eq">${s.example.equation}</span>
+    if (!hasWeeks) return;
+    const week = data.weeks[activeWeek];
+    el.innerHTML = `
+      ${weekSelectorHTML()}
+      <div class="card" style="background:#eef2ff;border-color:#c7d2fe;">
+        <h2 style="margin:0 0 0.25rem;color:#312e81;">${week.title}</h2>
+        <p style="margin:0;color:#4338ca;font-size:0.95rem;">${week.goal}</p>
+      </div>
+      ${week.days.map((d, di) => `
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <span class="day-tag">${d.day}</span>
+              <h2>${d.topic}</h2>
             </div>
-            <ul class="step-list" id="steps-${si}"></ul>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
-              <button class="btn-action" id="next-step-${si}">Show Next Step →</button>
-              <button class="btn-secondary" id="reset-step-${si}">Reset</button>
-            </div>
+            <button class="btn-tts" data-day-tts="${di}">🔊 Listen</button>
           </div>
-        ` : ""}
-      </section>
-    `).join("");
 
-    el.querySelectorAll(".btn-tts").forEach(btn => {
+          <p>${d.explanation}</p>
+
+          ${d.keyRule ? `<div class="key-rule"><strong>💡 Key Rule:</strong> ${d.keyRule}</div>` : ""}
+
+          ${d.visual ? `
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;margin:1rem 0;text-align:center;">
+              <div style="font-size:0.8rem;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:0.5rem;">👁️ Pictorial Model</div>
+              ${d.visual}
+              ${d.visualCaption ? `<p style="margin:0.5rem 0 0;font-size:0.88rem;color:#475569;">${d.visualCaption}</p>` : ""}
+            </div>
+          ` : ""}
+
+          ${(d.examples || []).map((ex, ei) => `
+            <div class="example-box">
+              <div class="example-title">
+                <span>✏️ Example ${ei + 1}: ${ex.prompt}</span>
+                <span class="math-eq">${ex.equation}</span>
+              </div>
+              <ul class="step-list" id="steps-${di}-${ei}"></ul>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
+                <button class="btn-action" id="next-${di}-${ei}">Show Next Step →</button>
+                <button class="btn-secondary" id="reset-${di}-${ei}">Reset</button>
+              </div>
+            </div>
+          `).join("")}
+
+          ${d.practice ? `
+            <div class="example-box" style="background:#ecfdf5;border-color:#a7f3d0;margin-top:1rem;">
+              <div style="font-weight:800;color:#065f46;margin-bottom:0.4rem;">🎯 Quick Daily Practice: ${d.practice.question}</div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                ${d.practice.options.map((opt, oi) => `
+                  <button class="btn-secondary daily-opt" data-di="${di}" data-oi="${oi}" style="margin:0;">${opt}</button>
+                `).join("")}
+              </div>
+              <div class="feedback" id="daily-fb-${di}"></div>
+            </div>
+          ` : ""}
+        </section>
+      `).join("")}
+    `;
+
+    bindWeekSelector(el);
+
+    el.querySelectorAll("[data-day-tts]").forEach(btn => {
       btn.addEventListener("click", () => {
-        const s = data.sections[Number(btn.dataset.ttsIdx)];
-        const fullText = `${s.heading}. ${s.body} ${s.keyRule ? "Key Rule: " + s.keyRule : ""}`;
-        speakText(fullText, btn);
+        const d = week.days[Number(btn.dataset.dayTts)];
+        speakText(`${d.day}: ${d.topic}. ${d.explanation}. ${d.keyRule || ""}`, btn);
       });
     });
 
-    data.sections.forEach((s, si) => {
-      if (!s.example) return;
-      let shown = 0;
-      const list = document.getElementById(`steps-${si}`);
-      const nextBtn = document.getElementById(`next-step-${si}`);
-      const resetBtn = document.getElementById(`reset-step-${si}`);
-
-      nextBtn.addEventListener("click", () => {
-        if (shown < s.example.steps.length) {
-          const li = document.createElement("li");
-          li.className = "step-item";
-          li.innerHTML = `<strong>Step ${shown + 1}:</strong> ${s.example.steps[shown]}`;
-          list.appendChild(li);
-          renderMath(li);
-          shown++;
-          if (shown === s.example.steps.length) {
-            nextBtn.textContent = "✓ All Steps Shown";
-            nextBtn.disabled = true;
+    week.days.forEach((d, di) => {
+      (d.examples || []).forEach((ex, ei) => {
+        let shown = 0;
+        const list = document.getElementById(`steps-${di}-${ei}`);
+        const nextBtn = document.getElementById(`next-${di}-${ei}`);
+        const resetBtn = document.getElementById(`reset-${di}-${ei}`);
+        nextBtn.addEventListener("click", () => {
+          if (shown < ex.steps.length) {
+            const li = document.createElement("li");
+            li.className = "step-item";
+            li.innerHTML = `<strong>Step ${shown + 1}:</strong> ${ex.steps[shown]}`;
+            list.appendChild(li);
+            renderMath(li);
+            shown++;
+            if (shown === ex.steps.length) {
+              nextBtn.textContent = "✓ All Steps Shown";
+              nextBtn.disabled = true;
+            }
           }
-        }
+        });
+        resetBtn.addEventListener("click", () => {
+          shown = 0;
+          list.innerHTML = "";
+          nextBtn.textContent = "Show Next Step →";
+          nextBtn.disabled = false;
+        });
       });
+    });
 
-      resetBtn.addEventListener("click", () => {
-        shown = 0;
-        list.innerHTML = "";
-        nextBtn.textContent = "Show Next Step →";
-        nextBtn.disabled = false;
+    el.querySelectorAll(".daily-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const di = Number(btn.dataset.di);
+        const oi = Number(btn.dataset.oi);
+        const p = week.days[di].practice;
+        const fb = document.getElementById(`daily-fb-${di}`);
+        if (oi === p.answer) {
+          btn.style.background = "#10b981";
+          btn.style.color = "#fff";
+          fb.style.color = "#065f46";
+          fb.innerHTML = "✅ Correct! " + (p.explanation || "");
+        } else {
+          btn.style.background = "#ef4444";
+          btn.style.color = "#fff";
+          fb.style.color = "#991b1b";
+          fb.innerHTML = "❌ Try again! Hint: " + (p.hint || "");
+        }
+        renderMath(fb);
       });
     });
   }
@@ -262,7 +318,6 @@
         </div>
       </div>
     `;
-
     el.querySelectorAll(".btn-tts").forEach(btn => {
       btn.addEventListener("click", () => {
         const v = data.vocabulary[Number(btn.dataset.vocabIdx)];
@@ -281,24 +336,31 @@
   }
 
   function renderQuiz(el) {
+    const questions = hasWeeks ? (data.weeks[activeWeek].quiz || []) : (data.quiz || []);
     let score = 0;
     let answered = 0;
-    el.innerHTML = data.quiz.map((q, qi) => `
-      <div class="card" id="q-${qi}">
-        <div class="card-header">
-          <h2 style="font-size:1.1rem;">Q${qi + 1}. ${q.question}</h2>
-          <div style="display:flex;gap:0.4rem;">
-            ${q.hint ? `<button class="btn-secondary" data-hint-qi="${qi}" style="padding:0.3rem 0.65rem;font-size:0.8rem;">💡 Hint</button>` : ""}
-            <button class="btn-tts" data-q-tts="${qi}">🔊 Listen</button>
+
+    el.innerHTML = `
+      ${weekSelectorHTML()}
+      ${questions.map((q, qi) => `
+        <div class="card" id="q-${qi}">
+          <div class="card-header">
+            <h2 style="font-size:1.1rem;">Q${qi + 1}. ${q.question}</h2>
+            <div style="display:flex;gap:0.4rem;">
+              ${q.hint ? `<button class="btn-secondary" data-hint-qi="${qi}" style="padding:0.3rem 0.65rem;font-size:0.8rem;">💡 Hint</button>` : ""}
+              <button class="btn-tts" data-q-tts="${qi}">🔊 Listen</button>
+            </div>
           </div>
+          ${q.hint ? `<div class="hint-box" id="hint-${qi}"><strong>Hint:</strong> ${q.hint}</div>` : ""}
+          ${q.options.map((opt, oi) => `
+            <button class="quiz-option" data-qi="${qi}" data-oi="${oi}">${opt}</button>
+          `).join("")}
+          <p class="feedback" id="fb-${qi}"></p>
         </div>
-        ${q.hint ? `<div class="hint-box" id="hint-${qi}"><strong>Hint:</strong> ${q.hint}</div>` : ""}
-        ${q.options.map((opt, oi) => `
-          <button class="quiz-option" data-qi="${qi}" data-oi="${oi}">${opt}</button>
-        `).join("")}
-        <p class="feedback" id="fb-${qi}"></p>
-      </div>
-    `).join("");
+      `).join("")}
+    `;
+
+    bindWeekSelector(el);
 
     el.querySelectorAll("[data-hint-qi]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -309,7 +371,7 @@
 
     el.querySelectorAll("[data-q-tts]").forEach(btn => {
       btn.addEventListener("click", () => {
-        const q = data.quiz[Number(btn.dataset.qTts)];
+        const q = questions[Number(btn.dataset.qTts)];
         speakText(`Question: ${q.question}. Options are: ${q.options.join(", ")}`, btn);
       });
     });
@@ -318,7 +380,7 @@
       btn.addEventListener("click", () => {
         const qi = Number(btn.dataset.qi);
         const oi = Number(btn.dataset.oi);
-        const q = data.quiz[qi];
+        const q = questions[qi];
         const card = document.getElementById(`q-${qi}`);
         if (card.dataset.done) return;
         card.dataset.done = "true";
@@ -338,11 +400,11 @@
         }
         renderMath(fb);
 
-        if (answered === data.quiz.length) {
-          const text = `${score}/${data.quiz.length}`;
+        if (answered === questions.length) {
+          const text = `${score}/${questions.length}`;
           localStorage.setItem(progressKey, text);
           document.getElementById("status-text").textContent = text;
-          document.getElementById("progressFill").style.width = `${Math.round((score / data.quiz.length) * 100)}%`;
+          document.getElementById("progressFill").style.width = `${Math.round((score / questions.length) * 100)}%`;
         }
       });
     });
