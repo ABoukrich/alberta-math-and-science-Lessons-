@@ -1,4 +1,4 @@
-// Shared Week-by-Week Digital Textbook Engine (TTS without dates + KaTeX + 3D Visuals + Visual Red-Bar Equation Stepper)
+// Shared Week-by-Week Digital Textbook Engine (TTS + KaTeX + 3D Visuals + Red-Bar Stepper + Multi-Question Daily Practice & PDF Export)
 (function () {
   const data = window.LESSON_DATA;
   if (!data) {
@@ -41,7 +41,7 @@
     });
   }
 
-  // Inject CSS for 3D pictorial models & equation stage
+  // Inject CSS for 3D pictorial models, equation stage, & larger daily practice box
   const extraStyle = document.createElement("style");
   extraStyle.textContent = `
     .eq-stage {
@@ -60,17 +60,8 @@
       gap: 0.45rem;
       box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-    .eq-history-line {
-      font-size: 1.15rem;
-      color: #64748b;
-      opacity: 0.85;
-    }
-    .eq-current-line {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: #1e1b4b;
-      animation: fadeSlide 0.25s ease;
-    }
+    .eq-history-line { font-size: 1.15rem; color: #64748b; opacity: 0.85; }
+    .eq-current-line { font-size: 1.55rem; font-weight: 700; color: #1e1b4b; animation: fadeSlide 0.25s ease; }
     .visual-3d-wrap {
       background: radial-gradient(circle at 50% 25%, #ffffff 0%, #e2e8f0 100%);
       border: 1px solid #cbd5e1;
@@ -81,30 +72,158 @@
       box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255,255,255,0.9);
       perspective: 700px;
     }
-    .cancel-red {
-      position: relative;
-      display: inline-block;
-      color: #1e293b;
-      padding: 0 2px;
-    }
+    .cancel-red { position: relative; display: inline-block; color: #1e293b; padding: 0 2px; }
     .cancel-red::after {
-      content: "";
-      position: absolute;
-      left: -3px;
-      right: -3px;
-      top: 50%;
-      height: 3.5px;
-      background: #ef4444;
-      border-radius: 2px;
-      transform: rotate(-18deg);
+      content: ""; position: absolute; left: -3px; right: -3px; top: 50%; height: 3.5px;
+      background: #ef4444; border-radius: 2px; transform: rotate(-18deg);
       box-shadow: 0 1px 2px rgba(239, 68, 68, 0.35);
     }
-    .op-red {
-      color: #dc2626;
-      font-weight: 800;
+    .op-red { color: #dc2626; font-weight: 800; }
+
+    /* Larger Daily Practice Box */
+    .practice-panel {
+      background: #ecfdf5;
+      border: 2px solid #6ee7b7;
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      margin-top: 1.35rem;
+      box-shadow: 0 6px 18px -6px rgba(16, 185, 129, 0.2);
     }
+    .practice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #a7f3d0;
+    }
+    .practice-header h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #065f46;
+    }
+    .btn-pdf {
+      background: #059669;
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 3px 8px rgba(5, 150, 105, 0.25);
+    }
+    .btn-pdf:hover { background: #047857; }
+    .practice-item {
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.9rem;
+    }
+    .practice-q {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.7rem;
+    }
+    .practice-diff {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      margin-left: 0.4rem;
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .practice-options {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .practice-opt {
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+      padding: 0.55rem 1.1rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .practice-opt:hover { border-color: #10b981; background: #ecfdf5; }
   `;
   document.head.appendChild(extraStyle);
+
+  // Open a clean printable PDF worksheet for a day's practice questions
+  function downloadPracticePDF(dayObj, items) {
+    const win = window.open("", "_blank");
+    if (!win) {
+      alert("Please allow pop-ups in your browser to download the PDF worksheet.");
+      return;
+    }
+    const questionsHtml = items.map((p, idx) => `
+      <div class="q-block">
+        <div class="q-text"><strong>${idx + 1}.</strong> ${p.question} ${p.level ? `<span class="lvl">[${p.level}]</span>` : ""}</div>
+        <div class="choices">
+          ${p.options.map((opt, oi) => `<span class="choice">☐ ${String.fromCharCode(65 + oi)}) ${opt}</span>`).join("")}
+        </div>
+        <div class="work-space">Show your work:</div>
+      </div>
+    `).join("");
+
+    win.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>${dayObj.topic} — Practice Worksheet</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"><\/script>
+        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false});"><\/script>
+        <style>
+          body { font-family: system-ui, -apple-system, sans-serif; color: #0f172a; max-width: 780px; margin: 0 auto; padding: 24px; }
+          .header { border-bottom: 3px solid #4f46e5; padding-bottom: 12px; margin-bottom: 18px; }
+          .meta { display: flex; justify-content: space-between; margin-top: 12px; font-size: 0.95rem; }
+          .line { display: inline-block; border-bottom: 1px solid #334155; width: 180px; }
+          .q-block { border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; page-break-inside: avoid; }
+          .q-text { font-size: 1.05rem; margin-bottom: 8px; }
+          .lvl { font-size: 0.8rem; color: #475569; margin-left: 6px; }
+          .choices { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 10px; font-size: 0.98rem; }
+          .work-space { border-top: 1px dashed #94a3b8; margin-top: 8px; padding-top: 6px; height: 70px; font-size: 0.8rem; color: #64748b; }
+          .print-bar { text-align: right; margin-bottom: 16px; }
+          .print-btn { background: #4f46e5; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+          @media print { .print-bar { display: none; } }
+        </style>
+      </head>
+      <body>
+        <div class="print-bar">
+          <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+        </div>
+        <div class="header">
+          <div style="font-size:0.85rem;color:#4f46e5;font-weight:700;text-transform:uppercase;">${data.course}</div>
+          <h1 style="margin:4px 0;">${dayObj.topic}</h1>
+          <div style="font-size:0.9rem;color:#475569;">Complete all questions below, show your work, save as PDF, and submit to your teacher.</div>
+          <div class="meta">
+            <span>Name: <span class="line"></span></span>
+            <span>Date: <span class="line" style="width:120px;"></span></span>
+            <span>Score: <span class="line" style="width:70px;"></span></span>
+          </div>
+        </div>
+        ${questionsHtml}
+      </body>
+      </html>
+    `);
+    win.document.close();
+  }
 
   const tabs = [
     { id: "learn", label: "📘 1. Daily Lessons" },
@@ -241,6 +360,12 @@
     });
   }
 
+  function getDayPractices(d) {
+    if (Array.isArray(d.practices) && d.practices.length > 0) return d.practices;
+    if (d.practice) return [d.practice];
+    return [];
+  }
+
   function renderLearn(el) {
     if (!hasWeeks) return;
     const week = data.weeks[activeWeek];
@@ -250,7 +375,9 @@
         <h2 style="margin:0 0 0.25rem;color:#312e81;">${week.title}</h2>
         <p style="margin:0;color:#4338ca;font-size:0.95rem;">${week.goal}</p>
       </div>
-      ${week.days.map((d, di) => `
+      ${week.days.map((d, di) => {
+        const items = getDayPractices(d);
+        return `
         <section class="card">
           <div class="card-header">
             <div>
@@ -287,24 +414,41 @@
             </div>
           `).join("")}
 
-          ${d.practice ? `
-            <div class="example-box" style="background:#ecfdf5;border-color:#a7f3d0;margin-top:1rem;">
-              <div style="font-weight:800;color:#065f46;margin-bottom:0.4rem;">🎯 Quick Daily Practice: ${d.practice.question}</div>
-              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                ${d.practice.options.map((opt, oi) => `
-                  <button class="btn-secondary daily-opt" data-di="${di}" data-oi="${oi}" style="margin:0;">${opt}</button>
-                `).join("")}
+          ${items.length ? `
+            <div class="practice-panel">
+              <div class="practice-header">
+                <h3>🎯 Daily Practice Set (${items.length} Questions)</h3>
+                <button class="btn-pdf" data-pdf-di="${di}">📄 Download Practice Sheet (PDF)</button>
               </div>
-              <div class="feedback" id="daily-fb-${di}"></div>
+              ${items.map((p, pi) => `
+                <div class="practice-item">
+                  <div class="practice-q">
+                    ${pi + 1}. ${p.question}
+                    ${p.level ? `<span class="practice-diff">${p.level}</span>` : ""}
+                  </div>
+                  <div class="practice-options">
+                    ${p.options.map((opt, oi) => `
+                      <button class="practice-opt" data-di="${di}" data-pi="${pi}" data-oi="${oi}">${opt}</button>
+                    `).join("")}
+                  </div>
+                  <div class="feedback" id="daily-fb-${di}-${pi}"></div>
+                </div>
+              `).join("")}
             </div>
           ` : ""}
-        </section>
-      `).join("")}
+        </section>`;
+      }).join("")}
     `;
 
     bindWeekSelector(el);
 
-    // TTS reads topic, explanation, and keyRule — NEVER the date
+    el.querySelectorAll("[data-pdf-di]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const d = week.days[Number(btn.dataset.pdfDi)];
+        downloadPracticePDF(d, getDayPractices(d));
+      });
+    });
+
     el.querySelectorAll("[data-day-tts]").forEach(btn => {
       btn.addEventListener("click", () => {
         const d = week.days[Number(btn.dataset.dayTts)];
@@ -312,7 +456,6 @@
       });
     });
 
-    // Visual Equation Stepper: transforms right on the original equation with red bars
     week.days.forEach((d, di) => {
       (d.examples || []).forEach((ex, ei) => {
         let shown = 0;
@@ -350,20 +493,23 @@
       });
     });
 
-    el.querySelectorAll(".daily-opt").forEach(btn => {
+    el.querySelectorAll(".practice-opt").forEach(btn => {
       btn.addEventListener("click", () => {
         const di = Number(btn.dataset.di);
+        const pi = Number(btn.dataset.pi);
         const oi = Number(btn.dataset.oi);
-        const p = week.days[di].practice;
-        const fb = document.getElementById(`daily-fb-${di}`);
+        const p = getDayPractices(week.days[di])[pi];
+        const fb = document.getElementById(`daily-fb-${di}-${pi}`);
         if (oi === p.answer) {
           btn.style.background = "#10b981";
           btn.style.color = "#fff";
+          btn.style.borderColor = "#059669";
           fb.style.color = "#065f46";
           fb.innerHTML = "✅ Correct! " + (p.explanation || "");
         } else {
           btn.style.background = "#ef4444";
           btn.style.color = "#fff";
+          btn.style.borderColor = "#dc2626";
           fb.style.color = "#991b1b";
           fb.innerHTML = "❌ Try again! Hint: " + (p.hint || "");
         }
