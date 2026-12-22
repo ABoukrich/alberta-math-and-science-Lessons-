@@ -1,4 +1,4 @@
-// Shared Modern Lesson Engine with Built-In Text-to-Speech Reader
+// Shared Modern Lesson Engine with Built-In Text-to-Speech Reader + KaTeX Math Rendering
 (function () {
   const data = window.LESSON_DATA;
   if (!data) {
@@ -7,6 +7,43 @@
   }
 
   document.title = data.title;
+
+  // --- Load KaTeX for real textbook math symbols ---
+  function loadKaTeX(callback) {
+    if (window.renderMathInElement) {
+      callback();
+      return;
+    }
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css";
+    document.head.appendChild(css);
+
+    const katexJs = document.createElement("script");
+    katexJs.src = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js";
+    katexJs.onload = () => {
+      const autoRender = document.createElement("script");
+      autoRender.src = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js";
+      autoRender.onload = callback;
+      document.head.appendChild(autoRender);
+    };
+    document.head.appendChild(katexJs);
+  }
+
+  function renderMath(container) {
+    if (!container) return;
+    loadKaTeX(() => {
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(container, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  }
 
   const tabs = [
     { id: "learn", label: "📘 1. Learn & Examples" },
@@ -42,7 +79,18 @@
     }
     stopSpeech();
 
-    const clean = text.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    // Clean LaTeX symbols for smoother speech reading
+    const clean = text
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "$1 over $2")
+      .replace(/\\ge/g, "greater than or equal to")
+      .replace(/\\le/g, "less than or equal to")
+      .replace(/\\times/g, "times")
+      .replace(/\\div/g, "divided by")
+      .replace(/\$/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
     const utter = new SpeechSynthesisUtterance(clean);
     utter.rate = speechRate;
     utter.lang = "en-CA";
@@ -119,6 +167,8 @@
     if (activeTab === "lab") renderLab(content);
     if (activeTab === "vocab") renderVocab(content);
     if (activeTab === "quiz") renderQuiz(content);
+
+    renderMath(content);
   }
 
   function renderLearn(el) {
@@ -152,7 +202,6 @@
       </section>
     `).join("");
 
-    // Wire TTS buttons
     el.querySelectorAll(".btn-tts").forEach(btn => {
       btn.addEventListener("click", () => {
         const s = data.sections[Number(btn.dataset.ttsIdx)];
@@ -161,7 +210,6 @@
       });
     });
 
-    // Wire interactive worked examples
     data.sections.forEach((s, si) => {
       if (!s.example) return;
       let shown = 0;
@@ -175,6 +223,7 @@
           li.className = "step-item";
           li.innerHTML = `<strong>Step ${shown + 1}:</strong> ${s.example.steps[shown]}`;
           list.appendChild(li);
+          renderMath(li);
           shown++;
           if (shown === s.example.steps.length) {
             nextBtn.textContent = "✓ All Steps Shown";
@@ -279,14 +328,15 @@
         if (oi === q.answer) {
           btn.classList.add("correct");
           fb.style.color = "#059669";
-          fb.textContent = "✅ Correct! " + (q.explanation || "");
+          fb.innerHTML = "✅ Correct! " + (q.explanation || "");
           score++;
         } else {
           btn.classList.add("wrong");
           card.querySelector(`[data-oi="${q.answer}"]`).classList.add("correct");
           fb.style.color = "#dc2626";
-          fb.textContent = `❌ Not quite. ${q.explanation || ""}`;
+          fb.innerHTML = `❌ Not quite. ${q.explanation || ""}`;
         }
+        renderMath(fb);
 
         if (answered === data.quiz.length) {
           const text = `${score}/${data.quiz.length}`;
