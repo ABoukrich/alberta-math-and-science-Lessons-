@@ -1,7 +1,7 @@
 window.LESSON_DATA = {
   course: "Math 8 • Alberta New Curriculum",
   title: "Linear Equations & Introductory Inequalities",
-  storageKey: "math8_linear_eq_ineq_v6",
+  storageKey: "math8_linear_eq_ineq_v7",
   weeks: [
     // ==================== WEEK 1 ====================
     {
@@ -75,54 +75,11 @@ window.LESSON_DATA = {
             }
           ],
           practices: [
-            {
-              level: "Warm-up",
-              question: "Solve for $x$: $x - 6.5 = 2.5$",
-              options: ["$x = -4$", "$x = 4$", "$x = 9$", "$x = -9$"],
-              answer: 2,
-              hint: "Add $6.5$ to both sides.",
-              explanation: "$2.5 + 6.5 = 9$."
-            },
-            {
-              level: "Medium",
-              question: "Solve for $x$: $x + 8.75 = -3.25$",
-              options: ["$x = -12$", "$x = -5.5$", "$x = 5.5$", "$x = 12$"],
-              answer: 0,
-              hint: "Subtract $8.75$ from $-3.25$.",
-              explanation: "$-3.25 - 8.75 = -12$."
-            },
-            {
-              level: "Medium",
-              question: "Solve for $x$: $x - \\frac{3}{4} = \\frac{1}{2}$",
-              options: ["$x = -\\frac{1}{4}$", "$x = \\frac{1}{4}$", "$x = \\frac{5}{4}$", "$x = \\frac{4}{6}$"],
-              answer: 2,
-              hint: "Add $\\frac{3}{4}$ to $\\frac{2}{4}$.",
-              explanation: "$\\frac{2}{4} + \\frac{3}{4} = \\frac{5}{4}$."
-            },
-            {
-              level: "Hard",
-              question: "Solve for $x$: $-4.6 + x = -11.9$",
-              options: ["$x = -16.5$", "$x = -7.3$", "$x = 7.3$", "$x = 16.5$"],
-              answer: 1,
-              hint: "Add $4.6$ to both sides to cancel $-4.6$.",
-              explanation: "$-11.9 + 4.6 = -7.3$."
-            },
-            {
-              level: "Hard",
-              question: "Solve for $x$: $x + \\frac{2}{3} = -\\frac{1}{6}$",
-              options: ["$x = -\\frac{5}{6}$", "$x = -\\frac{1}{2}$", "$x = \\frac{1}{2}$", "$x = \\frac{5}{6}$"],
-              answer: 0,
-              hint: "Rewrite $\\frac{2}{3}$ as $\\frac{4}{6}$, then subtract $\\frac{4}{6}$ from $-\\frac{1}{6}$.",
-              explanation: "$-\\frac{1}{6} - \\frac{4}{6} = -\\frac{5}{6}$."
-            },
-            {
-              level: "Challenge",
-              question: "After subtracting $3.4$ from a number $x$ and adding $1.8$, the result is $-2.6$. What is $x$?",
-              options: ["$x = -7.8$", "$x = -1$", "$x = 1$", "$x = 4.2$"],
-              answer: 1,
-              hint: "First simplify $x - 3.4 + 1.8 = x - 1.6 = -2.6$.",
-              explanation: "Add $1.6$ to $-2.6$ to get $x = -1$."
-            }
+            { level: "Warm-up", question: "Solve for $x$: $x - 6.5 = 2.5$", options: ["$x = -4$", "$x = 4$", "$x = 9$", "$x = -9$"], answer: 2, hint: "Add $6.5$ to both sides.", explanation: "$2.5 + 6.5 = 9$." },
+            { level: "Medium", question: "Solve for $x$: $x + 8.75 = -3.25$", options: ["$x = -12$", "$x = -5.5$", "$x = 5.5$", "$x = 12$"], answer: 0, hint: "Subtract $8.75$ from $-3.25$.", explanation: "$-3.25 - 8.75 = -12$." },
+            { level: "Medium", question: "Solve for $x$: $x - \\frac{3}{4} = \\frac{1}{2}$", options: ["$x = -\\frac{1}{4}$", "$x = \\frac{1}{4}$", "$x = \\frac{5}{4}$", "$x = \\frac{4}{6}$"], answer: 2, hint: "Add $\\frac{3}{4}$ to $\\frac{2}{4}$.", explanation: "$\\frac{2}{4} + \\frac{3}{4} = \\frac{5}{4}$." },
+            { level: "Hard", question: "Solve for $x$: $-4.6 + x = -11.9$", options: ["$x = -16.5$", "$x = -7.3$", "$x = 7.3$", "$x = 16.5$"], answer: 1, hint: "Add $4.6$ to both sides.", explanation: "$-11.9 + 4.6 = -7.3$." },
+            { level: "Challenge", question: "After subtracting $3.4$ from a number $x$ and adding $1.8$, the result is $-2.6$. What is $x$?", options: ["$x = -7.8$", "$x = -1$", "$x = 1$", "$x = 4.2$"], answer: 1, hint: "Simplify $x - 3.4 + 1.8 = -2.6$.", explanation: "$x - 1.6 = -2.6 \\rightarrow x = -1$." }
           ]
         },
         {
@@ -178,13 +135,13 @@ window.LESSON_DATA = {
               ]
             }
           ],
-          practice: {
-            question: "Solve for $x$: $\\frac{x}{-3} = 6$",
-            options: ["$x = -2$", "$x = 2$", "$x = -18$", "$x = 18$"],
-            answer: 2,
-            hint: "Multiply both sides by $-3$.",
-            explanation: "$6 \\times (-3) = -18$."
-          }
+          practices: [
+            { level: "Warm-up", question: "Solve for $x$: $6x = 42$", options: ["$x = 6$", "$x = 7$", "$x = 36$", "$x = 48$"], answer: 1, hint: "Divide both sides by $6$.", explanation: "$42 \\div 6 = 7$." },
+            { level: "Medium", question: "Solve for $x$: $\\frac{x}{-3} = 6$", options: ["$x = -2$", "$x = 2$", "$x = -18$", "$x = 18$"], answer: 2, hint: "Multiply both sides by $-3$.", explanation: "$6 \\times (-3) = -18$." },
+            { level: "Medium", question: "Solve for $x$: $-2.5x = -15$", options: ["$x = -6$", "$x = -37.5$", "$x = 6$", "$x = 12.5$"], answer: 2, hint: "Divide $-15$ by $-2.5$.", explanation: "Negative divided by negative is positive: $6$." },
+            { level: "Hard", question: "Solve for $x$: $\\frac{2}{3}x = -8$", options: ["$x = -12$", "$x = -5.33$", "$x = 12$", "$x = -6$"], answer: 0, hint: "Multiply both sides by $\\frac{3}{2}$.", explanation: "$-8 \\times \\frac{3}{2} = -12$." },
+            { level: "Challenge", question: "The temperature dropped by the same amount each hour for $4$ hours, for a total change of $-13.6^\\circ\\text{C}$. What was the hourly change?", options: ["$-54.4^\\circ\\text{C}$", "$-3.4^\\circ\\text{C}$", "$3.4^\\circ\\text{C}$", "$-9.6^\\circ\\text{C}$"], answer: 1, hint: "Solve $4x = -13.6$.", explanation: "$-13.6 \\div 4 = -3.4^\\circ\\text{C}$." }
+          ]
         },
         {
           day: "Day 3 • Wed, Jan. 7",
@@ -213,18 +170,18 @@ window.LESSON_DATA = {
               ]
             }
           ],
-          practice: {
-            question: "Solve for $x$: $4x + 2.5 = 14.5$",
-            options: ["$x = 2$", "$x = 3$", "$x = 4$", "$x = 12$"],
-            answer: 1,
-            hint: "Subtract $2.5$ first, then divide by $4$.",
-            explanation: "$4x = 12$, so $x = 3$."
-          }
+          practices: [
+            { level: "Warm-up", question: "Solve for $x$: $3x + 2 = 17$", options: ["$x = 5$", "$x = 6.3$", "$x = 15$", "$x = 19$"], answer: 0, hint: "Subtract $2$, then divide by $3$.", explanation: "$3x = 15 \\rightarrow x = 5$." },
+            { level: "Medium", question: "Solve for $x$: $4x + 2.5 = 14.5$", options: ["$x = 2$", "$x = 3$", "$x = 4$", "$x = 12$"], answer: 1, hint: "Subtract $2.5$ first, then divide by $4$.", explanation: "$4x = 12 \\rightarrow x = 3$." },
+            { level: "Medium", question: "Solve for $x$: $-2x + 9 = 1$", options: ["$x = -4$", "$x = 4$", "$x = -5$", "$x = 5$"], answer: 1, hint: "Subtract $9$ to get $-2x = -8$.", explanation: "$-8 \\div (-2) = 4$." },
+            { level: "Hard", question: "Solve for $x$: $0.5x - 3.2 = -1.7$", options: ["$x = -9.8$", "$x = 1.5$", "$x = 3$", "$x = 9.8$"], answer: 2, hint: "Add $3.2$ to get $0.5x = 1.5$.", explanation: "$1.5 \\div 0.5 = 3$." },
+            { level: "Challenge", question: "If $-4x + 1.5 = -10.5$, what is the value of $2x - 1$?", options: ["$x = 3$", "$5$", "$6$", "$7$"], answer: 1, hint: "First solve for $x$, then substitute into $2x - 1$.", explanation: "$x = 3$, so $2(3) - 1 = 5$." }
+          ]
         },
         {
           day: "Day 4 • Thu, Jan. 8",
           topic: "Two-Step Equations with Fractions",
-          explanation: "Equations with fractions follow the exact same two-step pattern. First, eliminate the constant fraction. Then multiply by the denominator.",
+          explanation: "Equations with fractions follow the exact same two-step pattern. First, eliminate the constant fraction or integer. Then multiply by the denominator.",
           keyRule: "When adding or subtracting fractions, use a <strong>common denominator</strong>.",
           examples: [
             {
@@ -238,13 +195,13 @@ window.LESSON_DATA = {
               ]
             }
           ],
-          practice: {
-            question: "Solve for $x$: $\\frac{x}{3} - 2 = 4$",
-            options: ["$x = 2$", "$x = 6$", "$x = 12$", "$x = 18$"],
-            answer: 3,
-            hint: "Add $2$ first to get $\\frac{x}{3} = 6$, then multiply by $3$.",
-            explanation: "$\\frac{x}{3} = 6 \\rightarrow x = 18$."
-          }
+          practices: [
+            { level: "Warm-up", question: "Solve for $x$: $\\frac{x}{3} - 2 = 4$", options: ["$x = 2$", "$x = 6$", "$x = 12$", "$x = 18$"], answer: 3, hint: "Add $2$ first, then multiply by $3$.", explanation: "$\\frac{x}{3} = 6 \\rightarrow x = 18$." },
+            { level: "Medium", question: "Solve for $x$: $\\frac{x}{4} + 5 = 2$", options: ["$x = -12$", "$x = -3$", "$x = 12$", "$x = 28$"], answer: 0, hint: "Subtract $5$ to get $-3$.", explanation: "$-3 \\times 4 = -12$." },
+            { level: "Medium", question: "Solve for $x$: $\\frac{x}{-2} + 1 = 6$", options: ["$x = -14$", "$x = -10$", "$x = 10$", "$x = 14$"], answer: 1, hint: "Subtract $1$, then multiply by $-2$.", explanation: "$5 \\times (-2) = -10$." },
+            { level: "Hard", question: "Solve for $x$: $\\frac{x}{5} - \\frac{1}{2} = \\frac{1}{2}$", options: ["$x = 0$", "$x = 1$", "$x = 5$", "$x = 10$"], answer: 2, hint: "Add $\\frac{1}{2}$ to both sides.", explanation: "$\\frac{x}{5} = 1 \\rightarrow x = 5$." },
+            { level: "Challenge", question: "Solve for $x$: $\\frac{x + 3}{4} = -2$", options: ["$x = -11$", "$x = -5$", "$x = 5$", "$x = 11$"], answer: 0, hint: "Multiply both sides by $4$ first.", explanation: "$x + 3 = -8 \\rightarrow x = -11$." }
+          ]
         },
         {
           day: "Day 5 • Fri, Jan. 9",
@@ -262,13 +219,13 @@ window.LESSON_DATA = {
               ]
             }
           ],
-          practice: {
-            question: "A taxi charges $\\$4$ plus $\\$2$ per km. If the total fare is $\\$18$, which equation models the distance $x$?",
-            options: ["$4x + 2 = 18$", "$2x + 4 = 18$", "$6x = 18$", "$2x - 4 = 18$"],
-            answer: 1,
-            hint: "Fixed fee is $4$, rate per km is $2$.",
-            explanation: "$2x + 4 = 18$."
-          }
+          practices: [
+            { level: "Warm-up", question: "A taxi charges $\\$4$ plus $\\$2$ per km. Which equation models a $\\$18$ fare?", options: ["$4x + 2 = 18$", "$2x + 4 = 18$", "$6x = 18$", "$2x - 4 = 18$"], answer: 1, hint: "Fixed fee is $4$, rate per km is $2$.", explanation: "$2x + 4 = 18$." },
+            { level: "Medium", question: "From $2x + 4 = 18$, how many kilometres did the taxi travel?", options: ["$5$ km", "$7$ km", "$9$ km", "$11$ km"], answer: 1, hint: "Subtract $4$, then divide by $2$.", explanation: "$2x = 14 \\rightarrow x = 7$ km." },
+            { level: "Medium", question: "A gym costs $\\$20$ to join plus $\\$15$/month. If Liam paid $\\$95$, how many months did he join?", options: ["$4$", "$5$", "$6$", "$7$"], answer: 1, hint: "Solve $15m + 20 = 95$.", explanation: "$15m = 75 \\rightarrow m = 5$." },
+            { level: "Hard", question: "Maya buys $3$ identical books and uses a $\\$5$ coupon. Her total is $\\$32.50$. What is the price of one book?", options: ["$\\$9.17$", "$\\$12.50$", "$\\$10.83$", "$\\$11.50$"], answer: 1, hint: "Solve $3b - 5 = 32.50$.", explanation: "$3b = 37.50 \\rightarrow b = 12.50$." },
+            { level: "Challenge", question: "A pool holds $1200$ L and drains at $25$ L/min. After how many minutes will $450$ L remain?", options: ["$18$ min", "$30$ min", "$48$ min", "$66$ min"], answer: 1, hint: "Solve $1200 - 25t = 450$.", explanation: "$25t = 750 \\rightarrow t = 30$ min." }
+          ]
         }
       ],
       quiz: [
@@ -319,13 +276,13 @@ window.LESSON_DATA = {
               ]
             }
           ],
-          practice: {
-            question: "Expand $5(x - 4)$:",
-            options: ["$5x - 4$", "$5x - 20$", "$x - 20$", "$5x + 20$"],
-            answer: 1,
-            hint: "Multiply $5$ by both $x$ and $-4$.",
-            explanation: "$5x - 20$."
-          }
+          practices: [
+            { level: "Warm-up", question: "Expand $5(x - 4)$:", options: ["$5x - 4$", "$5x - 20$", "$x - 20$", "$5x + 20$"], answer: 1, hint: "Multiply $5$ by both $x$ and $-4$.", explanation: "$5x - 20$." },
+            { level: "Medium", question: "Solve $4(x + 3) = 28$:", options: ["$x = 4$", "$x = 6.25$", "$x = 7$", "$x = 10$"], answer: 0, hint: "Expand to $4x + 12 = 28$.", explanation: "$4x = 16 \\rightarrow x = 4$." },
+            { level: "Medium", question: "Solve $2(x - 5) = 14$:", options: ["$x = 2$", "$x = 4.5$", "$x = 9.5$", "$x = 12$"], answer: 3, hint: "Divide by $2$ first or expand.", explanation: "$x - 5 = 7 \\rightarrow x = 12$." },
+            { level: "Hard", question: "Solve $3(2x + 1) = 21$:", options: ["$x = 2$", "$x = 3$", "$x = 3.5$", "$x = 6$"], answer: 1, hint: "Expand to $6x + 3 = 21$.", explanation: "$6x = 18 \\rightarrow x = 3$." },
+            { level: "Challenge", question: "A rectangle has width $4$ and length $x + 2.5$. If its area is $30$, what is $x$?", options: ["$x = 5$", "$x = 6.875$", "$x = 7.5$", "$x = 10$"], answer: 0, hint: "Solve $4(x + 2.5) = 30$.", explanation: "$4x + 10 = 30 \\rightarrow x = 5$." }
+          ]
         },
         {
           day: "Day 2 • Tue, Jan. 13",
@@ -344,13 +301,85 @@ window.LESSON_DATA = {
               ]
             }
           ],
-          practice: {
-            question: "Expand $-3(x - 5)$:",
-            options: ["$-3x - 15$", "$-3x + 15$", "$-3x - 5$", "$3x + 15$"],
-            answer: 1,
-            hint: "$(-3) \\times (-5) = +15$.",
-            explanation: "$-3x + 15$."
-          }
+          practices: [
+            { level: "Warm-up", question: "Expand $-3(x - 5)$:", options: ["$-3x - 15$", "$-3x + 15$", "$-3x - 5$", "$3x + 15$"], answer: 1, hint: "$(-3) \\times (-5) = +15$.", explanation: "$-3x + 15$." },
+            { level: "Medium", question: "Solve $-2(x + 4) = 6$:", options: ["$x = -7$", "$x = -1$", "$x = 1$", "$x = 7$"], answer: 0, hint: "Expand to $-2x - 8 = 6$.", explanation: "$-2x = 14 \\rightarrow x = -7$." },
+            { level: "Medium", question: "Solve $-4(x - 2) = 16$:", options: ["$x = -6$", "$x = -2$", "$x = 2$", "$x = 6$"], answer: 1, hint: "Divide by $-4$ first.", explanation: "$x - 2 = -4 \\rightarrow x = -2$." },
+            { level: "Hard", question: "Solve $-3(2x - 1) = -15$:", options: ["$x = -3$", "$x = -2$", "$x = 2$", "$x = 3$"], answer: 3, hint: "Expand to $-6x + 3 = -15$.", explanation: "$-6x = -18 \\rightarrow x = 3$." },
+            { level: "Challenge", question: "Solve $-(x - 7) + 2 = 12$:", options: ["$x = -3$", "$x = 3$", "$x = 17$", "$x = -17$"], answer: 0, hint: "Distribute $-1$ to get $-x + 7 + 2 = 12$.", explanation: "$-x + 9 = 12 \\rightarrow x = -3$." }
+          ]
+        },
+        {
+          day: "Day 3 • Wed, Jan. 14",
+          topic: "Combining Like Terms Before Solving",
+          explanation: "Before isolating $x$, simplify each side by grouping <strong>like terms</strong> (terms with the same variable and constant numbers together).",
+          keyRule: "Combine like terms on each side FIRST, then solve as a two-step equation.",
+          examples: [
+            {
+              prompt: "Combine $x$-terms and constants",
+              equation: "$3x + 4 + 2x - 1 = 18$",
+              steps: [
+                "$5x + 3 = 18$",
+                "$5x = 15$",
+                "$x = 3$"
+              ]
+            }
+          ],
+          practices: [
+            { level: "Warm-up", question: "Simplify $4x + 2x - 5$:", options: ["$6x - 5$", "$x$", "$8x - 5$", "$6x + 5$"], answer: 0, hint: "Add the $x$-terms together.", explanation: "$4x + 2x = 6x$." },
+            { level: "Medium", question: "Solve $2x + 3x + 4 = 24$:", options: ["$x = 4$", "$x = 5.6$", "$x = 10$", "$x = 20$"], answer: 0, hint: "Combine to $5x + 4 = 24$.", explanation: "$5x = 20 \\rightarrow x = 4$." },
+            { level: "Medium", question: "Solve $7x - 2x - 8 = 12$:", options: ["$x = 0.8$", "$x = 4$", "$x = 5$", "$x = 20$"], answer: 1, hint: "Combine to $5x - 8 = 12$.", explanation: "$5x = 20 \\rightarrow x = 4$." },
+            { level: "Hard", question: "Solve $3x + 5 - x + 2 = 19$:", options: ["$x = 3$", "$x = 6$", "$x = 9$", "$x = 12$"], answer: 1, hint: "Combine to $2x + 7 = 19$.", explanation: "$2x = 12 \\rightarrow x = 6$." },
+            { level: "Challenge", question: "A triangle has sides $x$, $2x$, and $x + 5$. If its perimeter is $33$, what is $x$?", options: ["$x = 6$", "$x = 7$", "$x = 9.5$", "$x = 14$"], answer: 1, hint: "Combine $x + 2x + x + 5 = 33$.", explanation: "$4x + 5 = 33 \\rightarrow x = 7$." }
+          ]
+        },
+        {
+          day: "Day 4 • Thu, Jan. 15",
+          topic: "Expand AND Combine Like Terms",
+          explanation: "When brackets appear alongside extra terms, follow the order: <strong>1. Expand brackets, 2. Combine like terms, 3. Solve for $x$.</strong>",
+          keyRule: "Expand first, combine second, isolate third.",
+          examples: [
+            {
+              prompt: "Expand then combine",
+              equation: "$2(x + 3) + 4x = 24$",
+              steps: [
+                "$2x + 6 + 4x = 24$",
+                "$6x + 6 = 24$",
+                "$6x = 18 \\rightarrow x = 3$"
+              ]
+            }
+          ],
+          practices: [
+            { level: "Warm-up", question: "Simplify $2(x + 1) + 3x$:", options: ["$5x + 1$", "$5x + 2$", "$6x + 2$", "$5x + 3$"], answer: 1, hint: "Expand to $2x + 2 + 3x$.", explanation: "$5x + 2$." },
+            { level: "Medium", question: "Solve $3(x + 2) + x = 22$:", options: ["$x = 4$", "$x = 5$", "$x = 5.5$", "$x = 7$"], answer: 0, hint: "Expand to $3x + 6 + x = 22$.", explanation: "$4x + 6 = 22 \\rightarrow x = 4$." },
+            { level: "Medium", question: "Solve $4(x - 1) + 2 = 14$:", options: ["$x = 2.5$", "$x = 3$", "$x = 4$", "$x = 5$"], answer: 2, hint: "Expand to $4x - 4 + 2 = 14$.", explanation: "$4x - 2 = 14 \\rightarrow x = 4$." },
+            { level: "Hard", question: "Solve $2(x + 4) - 3(x - 1) = 7$:", options: ["$x = -4$", "$x = 4$", "$x = 5$", "$x = 18$"], answer: 1, hint: "Expand carefully: $2x + 8 - 3x + 3 = 7$.", explanation: "$-x + 11 = 7 \\rightarrow x = 4$." },
+            { level: "Challenge", question: "Solve $5(x - 2) - 2(2x - 3) = -1$:", options: ["$x = -3$", "$x = 3$", "$x = 5$", "$x = -5$"], answer: 1, hint: "Expand to $5x - 10 - 4x + 6 = -1$.", explanation: "$x - 4 = -1 \\rightarrow x = 3$." }
+          ]
+        },
+        {
+          day: "Day 5 • Fri, Jan. 16",
+          topic: "Checking Solutions & Spotting Algebra Errors",
+          explanation: "To check if a solution is correct, substitute your value for $x$ back into the original equation. If $LS = RS$, your solution is verified!",
+          keyRule: "Substitute $x$ back in and check that Left Side ($LS$) = Right Side ($RS$).",
+          examples: [
+            {
+              prompt: "Verify $x = 3$ in $2(x + 4) = 14$",
+              equation: "$LS = 2(3 + 4)$",
+              steps: [
+                "$LS = 2(7) = 14$",
+                "$RS = 14$",
+                "$LS = RS \\checkmark$"
+              ]
+            }
+          ],
+          practices: [
+            { level: "Warm-up", question: "Is $x = 5$ a solution to $3(x - 2) = 9$?", options: ["Yes, $LS = RS = 9$", "No, $LS = 13$", "No, $LS = 15$", "Yes, $LS = RS = 6$"], answer: 0, hint: "Compute $3(5 - 2)$.", explanation: "$3(3) = 9 = RS$." },
+            { level: "Medium", question: "Which value of $x$ satisfies $-2(x + 1) = -10$?", options: ["$x = -6$", "$x = -4$", "$x = 4$", "$x = 6$"], answer: 2, hint: "Test each value in $-2(x+1)$.", explanation: "$-2(4 + 1) = -10$." },
+            { level: "Medium", question: "A student wrote $4(x - 3) = 4x - 3$. What was their mistake?", options: ["Forgot to multiply $4$ by $-3$", "Added instead of multiplied", "Wrong variable", "No mistake"], answer: 0, hint: "Distribute $4$ to every term.", explanation: "It should be $4x - 12$." },
+            { level: "Hard", question: "If $x = -2$ is the solution to $3(x + k) = 12$, what is $k$?", options: ["$k = -6$", "$k = 2$", "$k = 4$", "$k = 6$"], answer: 3, hint: "Substitute $x = -2$: $3(-2 + k) = 12$.", explanation: "$-2 + k = 4 \\rightarrow k = 6$." },
+            { level: "Challenge", question: "If $x = 4$ solves $a(x - 1) + 2 = 17$, what is the value of $a$?", options: ["$a = 3$", "$a = 5$", "$a = 6$", "$a = 15$"], answer: 1, hint: "Substitute $x = 4$: $3a + 2 = 17$.", explanation: "$3a = 15 \\rightarrow a = 5$." }
+          ]
         }
       ],
       quiz: [
@@ -377,18 +406,111 @@ window.LESSON_DATA = {
               steps: [
                 "$4x$ <span class='op-red'>$- 2x$</span> $+ 2 =$ <span class='cancel-red'>$2x$</span> <span class='cancel-red op-red'>$- 2x$</span> $+ 10$",
                 "$2x + 2 = 10$",
-                "$2x$ <span class='cancel-red'>$+ 2$</span> <span class='cancel-red op-red'>$- 2$</span> $= 10$ <span class='op-red'>$- 2$</span>",
                 "$2x = 8 \\rightarrow x = 4$"
               ]
             }
           ],
-          practice: {
-            question: "Solve $5x - 3 = 2x + 9$:",
-            options: ["$x = 2$", "$x = 3$", "$x = 4$", "$x = 6$"],
-            answer: 2,
-            hint: "Subtract $2x$ from both sides.",
-            explanation: "$3x - 3 = 9 \\rightarrow x = 4$."
-          }
+          practices: [
+            { level: "Warm-up", question: "Solve $3x = x + 12$:", options: ["$x = 3$", "$x = 4$", "$x = 6$", "$x = 12$"], answer: 2, hint: "Subtract $x$ from both sides.", explanation: "$2x = 12 \\rightarrow x = 6$." },
+            { level: "Medium", question: "Solve $5x - 3 = 2x + 9$:", options: ["$x = 2$", "$x = 3$", "$x = 4$", "$x = 6$"], answer: 2, hint: "Subtract $2x$ from both sides.", explanation: "$3x - 3 = 9 \\rightarrow x = 4$." },
+            { level: "Medium", question: "Solve $6x + 1 = 4x + 11$:", options: ["$x = 5$", "$x = 6$", "$x = 10$", "$x = 12$"], answer: 0, hint: "Subtract $4x$, then subtract $1$.", explanation: "$2x = 10 \\rightarrow x = 5$." },
+            { level: "Hard", question: "Solve $2x - 7 = 5x + 8$:", options: ["$x = -5$", "$x = -1$", "$x = 5$", "$x = 1$"], answer: 0, hint: "Subtract $2x$ to get $-7 = 3x + 8$.", explanation: "$-15 = 3x \\rightarrow x = -5$." },
+            { level: "Challenge", question: "Two plans cost the same: Plan A is $25 + 3x$ and Plan B is $10 + 5x$. For what $x$ are they equal?", options: ["$x = 5$", "$x = 7.5$", "$x = 10$", "$x = 15$"], answer: 1, hint: "Solve $25 + 3x = 10 + 5x$.", explanation: "$15 = 2x \\rightarrow x = 7.5$." }
+          ]
+        },
+        {
+          day: "Day 2 • Tue, Jan. 20",
+          topic: "Variables on Both Sides with Brackets",
+          explanation: "If brackets appear on one or both sides, <strong>expand them first</strong> before collecting variables onto one side.",
+          keyRule: "Expand both sides → Move $x$ to one side → Solve.",
+          examples: [
+            {
+              prompt: "Expand both sides",
+              equation: "$2(x + 3) = 4(x - 1)$",
+              steps: [
+                "$2x + 6 = 4x - 4$",
+                "$10 = 2x$",
+                "$x = 5$"
+              ]
+            }
+          ],
+          practices: [
+            { level: "Warm-up", question: "Solve $2(x + 1) = x + 7$:", options: ["$x = 5$", "$x = 6$", "$x = 8$", "$x = 9$"], answer: 0, hint: "Expand to $2x + 2 = x + 7$.", explanation: "$x = 5$." },
+            { level: "Medium", question: "Solve $3(x - 2) = x + 6$:", options: ["$x = 2$", "$x = 4$", "$x = 6$", "$x = 8$"], answer: 2, hint: "Expand to $3x - 6 = x + 6$.", explanation: "$2x = 12 \\rightarrow x = 6$." },
+            { level: "Medium", question: "Solve $4(x + 1) = 2(x + 5)$:", options: ["$x = 2$", "$x = 3$", "$x = 4$", "$x = 6$"], answer: 1, hint: "Expand to $4x + 4 = 2x + 10$.", explanation: "$2x = 6 \\rightarrow x = 3$." },
+            { level: "Hard", question: "Solve $-2(x - 3) = 3(x + 4)$:", options: ["$x = -6$", "$x = -1.2$", "$x = 1.2$", "$x = 6$"], answer: 1, hint: "Expand to $-2x + 6 = 3x + 12$.", explanation: "$-6 = 5x \\rightarrow x = -1.2$." },
+            { level: "Challenge", question: "Solve $3(2x - 1) - x = 2(x + 6)$:", options: ["$x = 3$", "$x = 5$", "$x = 7$", "$x = 9$"], answer: 1, hint: "Simplify left to $5x - 3 = 2x + 12$.", explanation: "$3x = 15 \\rightarrow x = 5$." }
+          ]
+        },
+        {
+          day: "Day 3 • Wed, Jan. 21",
+          topic: "Decimal Equations with Variables on Both Sides",
+          explanation: "Decimals follow the exact same rules as integers. Line up decimal points carefully when subtracting or adding terms.",
+          keyRule: "You can also multiply the whole equation by $10$ to clear decimals!",
+          examples: [
+            {
+              prompt: "Solve with decimals",
+              equation: "$1.5x + 2 = 0.5x + 6$",
+              steps: [
+                "$1.0x + 2 = 6$",
+                "$x = 4$"
+              ]
+            }
+          ],
+          practices: [
+            { level: "Warm-up", question: "Solve $1.5x = 0.5x + 4$:", options: ["$x = 2$", "$x = 4$", "$x = 6$", "$x = 8$"], answer: 1, hint: "Subtract $0.5x$ from both sides.", explanation: "$x = 4$." },
+            { level: "Medium", question: "Solve $2.4x - 1 = 1.4x + 5$:", options: ["$x = 4$", "$x = 5$", "$x = 6$", "$x = 7$"], answer: 2, hint: "Subtract $1.4x$, then add $1$.", explanation: "$x = 6$." },
+            { level: "Medium", question: "Solve $0.8x + 3 = 0.3x + 5.5$:", options: ["$x = 2.5$", "$x = 5$", "$x = 8$", "$x = 17$"], answer: 1, hint: "Subtract $0.3x$ to get $0.5x = 2.5$.", explanation: "$x = 5$." },
+            { level: "Hard", question: "Solve $1.2x - 2.5 = 0.7x + 1.5$:", options: ["$x = 4$", "$x = 6$", "$x = 8$", "$x = 10$"], answer: 2, hint: "$0.5x = 4$.", explanation: "$x = 8$." },
+            { level: "Challenge", question: "Solve $0.25(4x + 8) = 0.5x + 5$:", options: ["$x = 3$", "$x = 6$", "$x = 14$", "$x = 2$"], answer: 1, hint: "Expand left side to $x + 2 = 0.5x + 5$.", explanation: "$0.5x = 3 \\rightarrow x = 6$." }
+          ]
+        },
+        {
+          day: "Day 4 • Thu, Jan. 22",
+          topic: "Clearing Fractions Using a Common Denominator",
+          explanation: "Multiply every single term on both sides of the equation by the <strong>Least Common Denominator (LCD)</strong> to turn it into an easy integer equation.",
+          keyRule: "Multiply EVERY term (even whole numbers!) by the LCD.",
+          examples: [
+            {
+              prompt: "Clear denominators",
+              equation: "$\\frac{x}{2} + \\frac{x}{3} = 5$",
+              steps: [
+                "Multiply every term by LCD $= 6$",
+                "$3x + 2x = 30$",
+                "$5x = 30 \\rightarrow x = 6$"
+              ]
+            }
+          ],
+          practices: [
+            { level: "Warm-up", question: "What is the LCD of $\\frac{x}{2} + \\frac{x}{3} = 5$?", options: ["$2$", "$3$", "$5$", "$6$"], answer: 3, hint: "Smallest multiple of $2$ and $3$.", explanation: "LCD $= 6$." },
+            { level: "Medium", question: "Solve $\\frac{x}{2} + \\frac{x}{4} = 6$:", options: ["$x = 4$", "$x = 8$", "$x = 12$", "$x = 24$"], answer: 1, hint: "Multiply all terms by $4$: $2x + x = 24$.", explanation: "$3x = 24 \\rightarrow x = 8$." },
+            { level: "Medium", question: "Solve $\\frac{x}{3} - 1 = \\frac{x}{6}$:", options: ["$x = 2$", "$x = 3$", "$x = 6$", "$x = 12$"], answer: 2, hint: "Multiply by $6$: $2x - 6 = x$.", explanation: "$x = 6$." },
+            { level: "Hard", question: "Solve $\\frac{x + 2}{3} = \\frac{x - 1}{2}$:", options: ["$x = 1$", "$x = 5$", "$x = 7$", "$x = 9$"], answer: 2, hint: "Cross-multiply: $2(x + 2) = 3(x - 1)$.", explanation: "$2x + 4 = 3x - 3 \\rightarrow x = 7$." },
+            { level: "Challenge", question: "Solve $\\frac{2x}{3} + \\frac{1}{2} = \\frac{x}{2} + 1$:", options: ["$x = 1$", "$x = 2$", "$x = 3$", "$x = 6$"], answer: 2, hint: "Multiply every term by $6$: $4x + 3 = 3x + 6$.", explanation: "$x = 3$." }
+          ]
+        },
+        {
+          day: "Day 5 • Fri, Jan. 23",
+          topic: "Special Cases & Word Problem Review",
+          explanation: "When solving multi-step equations, if variables cancel out: a true statement (like $5 = 5$) means <strong>infinitely many solutions</strong>; a false statement (like $2 = 7$) means <strong>no solution</strong>.",
+          keyRule: "Check both algebra steps and real-world reasonableness.",
+          examples: [
+            {
+              prompt: "Check for no solution",
+              equation: "$2x + 3 = 2x + 7$",
+              steps: [
+                "$3 = 7$ (False!)",
+                "No solution"
+              ]
+            }
+          ],
+          practices: [
+            { level: "Warm-up", question: "How many solutions does $x + 5 = x + 5$ have?", options: ["No solution", "One solution", "Infinitely many", "Zero"], answer: 2, hint: "Both sides are always identical.", explanation: "Infinitely many solutions." },
+            { level: "Medium", question: "How many solutions does $3x + 2 = 3x - 4$ have?", options: ["No solution", "One solution", "Two solutions", "Infinitely many"], answer: 0, hint: "Subtract $3x$ from both sides.", explanation: "$2 = -4$ is false, so no solution." },
+            { level: "Medium", question: "A square has side $x + 3$ and an equilateral triangle has side $2x$. If their perimeters are equal, solve for $x$:", options: ["$x = 3$", "$x = 6$", "$x = 9$", "$x = 12$"], answer: 1, hint: "Solve $4(x + 3) = 3(2x)$.", explanation: "$4x + 12 = 6x \\rightarrow x = 6$." },
+            { level: "Hard", question: "Find three consecutive integers whose sum is $48$ (let smallest be $x$):", options: ["$15, 16, 17$", "$14, 15, 16$", "$16, 17, 18$", "$13, 14, 15$"], answer: 0, hint: "Solve $x + (x+1) + (x+2) = 48$.", explanation: "$3x + 3 = 48 \\rightarrow x = 15$." },
+            { level: "Challenge", question: "If $2(x + a) = 2x + 10$ has infinitely many solutions, what must $a$ equal?", options: ["$a = 2$", "$a = 5$", "$a = 8$", "$a = 10$"], answer: 1, hint: "Expand left side: $2x + 2a = 2x + 10$.", explanation: "$2a = 10 \\rightarrow a = 5$." }
+          ]
         }
       ],
       quiz: [
@@ -400,7 +522,7 @@ window.LESSON_DATA = {
     {
       label: "Week 4 (Jan. 26–29)",
       title: "Week 4: Inequalities, Number Lines & Review",
-      goal: "Read, graph, and test solutions to linear inequalities.",
+      goal: "Read, graph, solve, and test solutions to linear inequalities.",
       days: [
         {
           day: "Day 1 • Mon, Jan. 26",
@@ -431,17 +553,110 @@ window.LESSON_DATA = {
               ]
             }
           ],
-          practice: {
-            question: "How do you graph $x \\ge -2$?",
-            options: ["Open circle, left", "Closed circle, left", "Open circle, right", "Closed circle, right"],
-            answer: 3,
-            hint: "Does $\\ge$ include $-2$?",
-            explanation: "Closed circle at $-2$, shade right."
-          }
+          practices: [
+            { level: "Warm-up", question: "How do you graph $x \\ge -2$?", options: ["Open circle, left", "Closed circle, left", "Open circle, right", "Closed circle, right"], answer: 3, hint: "Does $\\ge$ include $-2$?", explanation: "Closed circle at $-2$, shade right." },
+            { level: "Medium", question: "Which circle is used for $x < 5$?", options: ["Open circle at $5$, left", "Closed circle at $5$, left", "Open circle at $5$, right", "Closed circle at $5$, right"], answer: 0, hint: "$<$ does not include $5$.", explanation: "Open circle at $5$, shaded left." },
+            { level: "Medium", question: "Which number is a solution to $x > -3$?", options: ["$-5$", "$-3$", "$-2$", "$-4$"], answer: 2, hint: "Must be strictly greater than $-3$.", explanation: "$-2 > -3$." },
+            { level: "Hard", question: "Write the inequality for 'at most $12$':", options: ["$x < 12$", "$x \\le 12$", "$x > 12$", "$x \\ge 12$"], answer: 1, hint: "'At most' includes $12$.", explanation: "$x \\le 12$." },
+            { level: "Challenge", question: "Which value satisfies both $x > -1$ AND $x \\le 2$?", options: ["$-1$", "$2$", "$3$", "$-2$"], answer: 1, hint: "Check both conditions.", explanation: "$2 > -1$ and $2 \\le 2$." }
+          ]
+        },
+        {
+          day: "Day 2 • Tue, Jan. 27",
+          topic: "Solving One-Step Inequalities (Addition & Subtraction)",
+          explanation: "Solving addition and subtraction inequalities works the <strong>exact same way</strong> as equations—the inequality symbol stays pointing in the same direction.",
+          keyRule: "Add or subtract the same number on both sides; keep the symbol the same.",
+          examples: [
+            {
+              prompt: "Solve for $x$",
+              equation: "$x + 4 < 9$",
+              steps: [
+                "$x + 4 - 4 < 9 - 4$",
+                "$x < 5$"
+              ]
+            }
+          ],
+          practices: [
+            { level: "Warm-up", question: "Solve $x + 3 > 7$:", options: ["$x > 4$", "$x < 4$", "$x > 10$", "$x \\ge 4$"], answer: 0, hint: "Subtract $3$ from both sides.", explanation: "$x > 4$." },
+            { level: "Medium", question: "Solve $x - 5 \\le -2$:", options: ["$x \\le -7$", "$x \\le 3$", "$x \\ge 3$", "$x < 3$"], answer: 1, hint: "Add $5$ to both sides.", explanation: "$x \\le 3$." },
+            { level: "Medium", question: "Solve $x + 2.5 \\ge 6$:", options: ["$x \\ge 3.5$", "$x \\ge 8.5$", "$x \\le 3.5$", "$x > 3.5$"], answer: 0, hint: "Subtract $2.5$ from $6$.", explanation: "$x \\ge 3.5$." },
+            { level: "Hard", question: "Solve $-4.2 + x < 1.8$:", options: ["$x < -2.4$", "$x < 6$", "$x > 6$", "$x \\le 6$"], answer: 1, hint: "Add $4.2$ to both sides.", explanation: "$x < 6$." },
+            { level: "Challenge", question: "A bag can hold at most $20$ kg. It already has $13.5$ kg. Which inequality gives the extra weight $x$ it can hold?", options: ["$x \\ge 6.5$", "$x \\le 6.5$", "$x < 6.5$", "$x \\le 33.5$"], answer: 1, hint: "Solve $13.5 + x \\le 20$.", explanation: "$x \\le 6.5$ kg." }
+          ]
+        },
+        {
+          day: "Day 3 • Wed, Jan. 28",
+          topic: "Multiplying & Dividing Inequalities (The Flip Rule!)",
+          explanation: "When you multiply or divide both sides of an inequality by a <strong>negative number</strong>, you must <strong>FLIP the inequality symbol</strong>.",
+          keyRule: "Multiply or divide by a NEGATIVE $\\rightarrow$ FLIP the sign!",
+          examples: [
+            {
+              prompt: "Negative coefficient flips the sign",
+              equation: "$-3x \\ge 12$",
+              steps: [
+                "Divide both sides by $-3$ and FLIP $\\ge$ to $\\le$",
+                "$x \\le -4$"
+              ]
+            }
+          ],
+          practices: [
+            { level: "Warm-up", question: "Solve $2x < 10$:", options: ["$x < 5$", "$x > 5$", "$x < 8$", "$x \\le 5$"], answer: 0, hint: "Dividing by positive $2$ does NOT flip.", explanation: "$x < 5$." },
+            { level: "Medium", question: "Solve $-2x > 8$:", options: ["$x > -4$", "$x < -4$", "$x > 4$", "$x < 4$"], answer: 1, hint: "Divide by $-2$ and FLIP the sign.", explanation: "$x < -4$." },
+            { level: "Medium", question: "Solve $\\frac{x}{-4} \\le 3$:", options: ["$x \\le -12$", "$x \\ge -12$", "$x \\le 12$", "$x \\ge 12$"], answer: 1, hint: "Multiply by $-4$ and FLIP $\\le$ to $\\ge$.", explanation: "$x \\ge -12$." },
+            { level: "Hard", question: "Solve $-0.5x \\ge -4$:", options: ["$x \\ge 8$", "$x \\le 8$", "$x \\ge -8$", "$x \\le -8$"], answer: 1, hint: "Divide by $-0.5$ and flip.", explanation: "$x \\le 8$." },
+            { level: "Challenge", question: "Which inequality has solution $x > -3$?", options: ["$-2x < 6$", "$-2x > 6$", "$2x < -6$", "$-2x \\le 6$"], answer: 0, hint: "Divide $-2x < 6$ by $-2$ and flip.", explanation: "$x > -3$." }
+          ]
+        },
+        {
+          day: "Day 4 • Thu, Jan. 29",
+          topic: "Two-Step Inequalities",
+          explanation: "Two-step inequalities combine everything you learned: undo $+$ or $-$ first, then undo $\\times$ or $\\div$ (and remember to flip if multiplying/dividing by a negative).",
+          keyRule: "Undo constant first → Undo coefficient second (flip if negative).",
+          examples: [
+            {
+              prompt: "Solve two-step inequality",
+              equation: "$-2x + 5 \\le 11$",
+              steps: [
+                "$-2x \\le 6$",
+                "$x \\ge -3$ (flipped!)"
+              ]
+            }
+          ],
+          practices: [
+            { level: "Warm-up", question: "Solve $3x + 1 > 10$:", options: ["$x > 3$", "$x < 3$", "$x > 3.6$", "$x \\ge 3$"], answer: 0, hint: "Subtract $1$, divide by $3$.", explanation: "$x > 3$." },
+            { level: "Medium", question: "Solve $4x - 2 \\le 14$:", options: ["$x \\le 3$", "$x \\le 4$", "$x \\ge 4$", "$x < 4$"], answer: 1, hint: "Add $2$, divide by $4$.", explanation: "$x \\le 4$." },
+            { level: "Medium", question: "Solve $-3x + 4 < 13$:", options: ["$x < -3$", "$x > -3$", "$x < 3$", "$x > 3$"], answer: 1, hint: "Subtract $4$ to get $-3x < 9$, divide by $-3$ and flip.", explanation: "$x > -3$." },
+            { level: "Hard", question: "Solve $\\frac{x}{2} - 3 \\ge -1$:", options: ["$x \\ge 2$", "$x \\ge 4$", "$x \\le 4$", "$x \\ge -8$"], answer: 1, hint: "Add $3$, then multiply by $2$.", explanation: "$x \\ge 4$." },
+            { level: "Challenge", question: "Solve $2(x - 3) > -4$:", options: ["$x > 1$", "$x > -1$", "$x < 1$", "$x > 5$"], answer: 0, hint: "Divide by $2$: $x - 3 > -2$.", explanation: "$x > 1$." }
+          ]
+        },
+        {
+          day: "Day 5 • Fri, Jan. 30",
+          topic: "Unit Review: Equations & Inequalities Mastery",
+          explanation: "Review all four weeks: one-step and two-step equations, distributive property, variables on both sides, clearing fractions, and inequalities with the flip rule.",
+          keyRule: "Always double-check negative signs, brackets, and the inequality flip rule!",
+          examples: [
+            {
+              prompt: "Mixed review equation",
+              equation: "$2(x + 3) = x + 10$",
+              steps: [
+                "$2x + 6 = x + 10$",
+                "$x = 4$"
+              ]
+            }
+          ],
+          practices: [
+            { level: "Warm-up", question: "Solve $x - 4.5 = 3.5$:", options: ["$x = -1$", "$x = 1$", "$x = 7$", "$x = 8$"], answer: 3, hint: "Add $4.5$ to both sides.", explanation: "$x = 8$." },
+            { level: "Medium", question: "Solve $3(x - 2) = 15$:", options: ["$x = 3$", "$x = 5$", "$x = 7$", "$x = 9$"], answer: 2, hint: "Expand to $3x - 6 = 15$.", explanation: "$x = 7$." },
+            { level: "Medium", question: "Solve $5x + 2 = 3x + 12$:", options: ["$x = 2$", "$x = 5$", "$x = 7$", "$x = 10$"], answer: 1, hint: "Subtract $3x$, then subtract $2$.", explanation: "$2x = 10 \\rightarrow x = 5$." },
+            { level: "Hard", question: "Solve $-4x + 5 \\ge 17$:", options: ["$x \\ge -3$", "$x \\le -3$", "$x \\ge 3$", "$x \\le 3$"], answer: 1, hint: "Subtract $5$, divide by $-4$, and FLIP.", explanation: "$x \\le -3$." },
+            { level: "Challenge", question: "Solve $\\frac{x}{2} + \\frac{x}{3} = 10$:", options: ["$x = 6$", "$x = 10$", "$x = 12$", "$x = 20$"], answer: 2, hint: "Multiply every term by $6$: $3x + 2x = 60$.", explanation: "$5x = 60 \\rightarrow x = 12$." }
+          ]
         }
       ],
       quiz: [
-        { question: "How do you graph $x \\ge -2$?", options: ["Open circle at $-2$, left", "Closed circle at $-2$, left", "Open circle at $-2$, right", "Closed circle at $-2$, right"], answer: 3, hint: "Does $\\ge$ include $-2$?", explanation: "Closed circle at $-2$, shade right." }
+        { question: "How do you graph $x \\ge -2$?", options: ["Open circle at $-2$, left", "Closed circle at $-2$, left", "Open circle at $-2$, right", "Closed circle at $-2$, right"], answer: 3, hint: "Does $\\ge$ include $-2$?", explanation: "Closed circle at $-2$, shade right." },
+        { question: "Solve $-3x > 12$:", options: ["$x > -4$", "$x < -4$", "$x > 4$", "$x < 4$"], answer: 1, hint: "Divide by $-3$ and flip the sign.", explanation: "$x < -4$." }
       ]
     }
   ],
