@@ -1,5 +1,6 @@
-// Shared Week-by-Week Digital Textbook Engine (Formative Assessment Mode: Hidden Grades + Difficulty Weighting + PDF Export)
+// Shared Week-by-Week Digital Textbook Engine (Formative Assessment Mode + Hidden Grades + PDF Export + Email to Teacher)
 (function () {
+  const TEACHER_EMAIL = "ali.boukrich@fmpsd.ab.ca";
   const data = window.LESSON_DATA;
   if (!data) {
     document.body.innerHTML = "<p style='padding:2rem;font-family:sans-serif;'>Error: data.js not found.</p>";
@@ -198,7 +199,7 @@
         <div class="header">
           <div style="font-size:0.85rem;color:#0284c7;font-weight:700;text-transform:uppercase;">${data.course} • Formative Practice</div>
           <h1 style="margin:4px 0;">${dayObj.topic}</h1>
-          <div style="font-size:0.9rem;color:#475569;">Save this page as a PDF and email it to your teacher for grading.</div>
+          <div style="font-size:0.9rem;color:#475569;">Save this page as a PDF and email it to <strong>${TEACHER_EMAIL}</strong> for grading.</div>
           <div class="meta">
             <span>Student Name: <span class="line"></span></span>
             <span>Date: <span class="line" style="width:140px;"></span></span>
@@ -408,9 +409,12 @@
               <div class="practice-header">
                 <div>
                   <h3>📝 Daily Practice — Formative Assessment (${items.length} Questions)</h3>
-                  <div class="practice-note">Select an answer for each question. Results are hidden and graded by your teacher after you submit the PDF.</div>
+                  <div class="practice-note">Select an answer for each question. Results are hidden and graded by your teacher after you submit.</div>
                 </div>
-                <button class="btn-pdf" data-pdf-di="${di}">📄 Download Practice Sheet (PDF)</button>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                  <button class="btn-pdf" data-pdf-di="${di}">📄 Download Practice Sheet (PDF)</button>
+                  <button class="btn-pdf" style="background:#4f46e5;" data-email-di="${di}">📧 Email to Teacher</button>
+                </div>
               </div>
               ${items.map((p, pi) => {
                 const key = `${activeWeek}-${di}-${pi}`;
@@ -442,6 +446,38 @@
       btn.addEventListener("click", () => {
         const di = Number(btn.dataset.pdfDi);
         downloadPracticePDF(week.days[di], di, getDayPractices(week.days[di]));
+      });
+    });
+
+    el.querySelectorAll("[data-email-di]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const di = Number(btn.dataset.emailDi);
+        const dayObj = week.days[di];
+        const items = getDayPractices(dayObj);
+        let earned = 0, possible = 0;
+        const lines = [];
+        const detail = [];
+
+        items.forEach((p, pi) => {
+          const pts = getPoints(p.level);
+          possible += pts;
+          const chosen = studentAnswers[`${activeWeek}-${di}-${pi}`];
+          const isAnswered = chosen !== undefined;
+          if (isAnswered && chosen === p.answer) earned += pts;
+          const letter = isAnswered ? String.fromCharCode(65 + chosen) : "Not answered";
+          lines.push(`Q${pi + 1} (${p.level || "Warm-up"}): ${letter}`);
+          detail.push(`Q${pi + 1}:${isAnswered ? String.fromCharCode(65 + chosen) : "-"}(${pts}pt)`);
+        });
+
+        const teacherCode = btoa(unescape(encodeURIComponent(`SCORE=${earned}/${possible}|${detail.join(",")}`)));
+        const subject = encodeURIComponent(`${data.course} - ${dayObj.topic} (Formative Practice)`);
+        const body = encodeURIComponent(
+          `Student Name: \n\n` +
+          `Selected Answers:\n${lines.join("\n")}\n\n` +
+          `Please remember to attach your saved PDF worksheet before sending.\n\n` +
+          `Submission Ref (Teacher Use Only):\n${teacherCode}`
+        );
+        window.location.href = `mailto:${TEACHER_EMAIL}?subject=${subject}&body=${body}`;
       });
     });
 
