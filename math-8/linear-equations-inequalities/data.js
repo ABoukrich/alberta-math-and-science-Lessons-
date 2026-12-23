@@ -1,7 +1,7 @@
 window.LESSON_DATA = {
   course: "Math 8 • Alberta New Curriculum",
   title: "Linear Equations & Introductory Inequalities",
-  storageKey: "math8_linear_eq_ineq_v7",
+  storageKey: "math8_linear_eq_ineq_v8",
   weeks: [
     // ==================== WEEK 1 ====================
     {
@@ -61,7 +61,7 @@ window.LESSON_DATA = {
               prompt: "Solve for $x$",
               equation: "$x + 4 = 10$",
               steps: [
-                "$x +$ <span class='cancel-red'>$4$</span> <span class='cancel-red op-red'>$- 4$</span> $= 10$ <span class='op-red'>$- 4$</span>",
+                "$x + \\color{#ef4444}{\\cancel{4}} \\color{#dc2626}{\\cancel{- 4}} = 10 \\color{#dc2626}{- 4}$",
                 "$x = 6$"
               ]
             },
@@ -69,7 +69,7 @@ window.LESSON_DATA = {
               prompt: "Solve with negative decimals",
               equation: "$x - 3.5 = -1.2$",
               steps: [
-                "$x$ <span class='cancel-red'>$- 3.5$</span> <span class='cancel-red op-red'>$+ 3.5$</span> $= -1.2$ <span class='op-red'>$+ 3.5$</span>",
+                "$x \\color{#ef4444}{\\cancel{- 3.5}} \\color{#dc2626}{\\cancel{+ 3.5}} = -1.2 \\color{#dc2626}{+ 3.5}$",
                 "$x = 2.3$"
               ]
             }
@@ -96,8 +96,11 @@ window.LESSON_DATA = {
                 <linearGradient id="tile5" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/>
                 </linearGradient>
+                <filter id="dropShadow2" x="-15%" y="-15%" width="140%" height="140%">
+                  <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.28"/>
+                </filter>
               </defs>
-              <g filter="url(#dropShadow)">
+              <g filter="url(#dropShadow2)">
                 <polygon points="18,30 27,21 69,21 60,30" fill="#a5b4fc"/><rect x="18" y="30" width="42" height="42" rx="4" fill="url(#tileX)"/>
                 <text x="39" y="57" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold" font-style="italic">x</text>
                 <polygon points="72,30 81,21 123,21 114,30" fill="#a5b4fc"/><rect x="72" y="30" width="42" height="42" rx="4" fill="url(#tileX)"/>
@@ -106,7 +109,7 @@ window.LESSON_DATA = {
                 <text x="147" y="57" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold" font-style="italic">x</text>
               </g>
               <text x="190" y="58" text-anchor="middle" fill="#334155" font-size="22" font-weight="bold">=</text>
-              <g filter="url(#dropShadow)">
+              <g filter="url(#dropShadow2)">
                 <polygon points="210,30 219,21 261,21 252,30" fill="#7dd3fc"/><rect x="210" y="30" width="42" height="42" rx="4" fill="url(#tile5)"/>
                 <text x="231" y="57" text-anchor="middle" fill="#fff" font-size="17" font-weight="bold">5</text>
                 <polygon points="264,30 273,21 315,21 306,30" fill="#7dd3fc"/><rect x="264" y="30" width="42" height="42" rx="4" fill="url(#tile5)"/>
@@ -130,7 +133,7 @@ window.LESSON_DATA = {
               prompt: "Solve a division equation",
               equation: "$\\frac{x}{5} = -2.4$",
               steps: [
-                "<span class='cancel-red op-red'>$5 \\times$</span> $\\frac{x}{\\text{<span class='cancel-red'>5</span>}} = -2.4$ <span class='op-red'>$\\times 5$</span>",
+                "$\\color{#ef4444}{\\cancel{5}} \\times \\frac{x}{\\color{#ef4444}{\\cancel{5}}} = -2.4 \\color{#dc2626}{\\times 5}$",
                 "$x = -12$"
               ]
             }
@@ -153,9 +156,9 @@ window.LESSON_DATA = {
               prompt: "Two-step equation with decimals",
               equation: "$2x - 1.5 = 4.5$",
               steps: [
-                "$2x$ <span class='cancel-red'>$- 1.5$</span> <span class='cancel-red op-red'>$+ 1.5$</span> $= 4.5$ <span class='op-red'>$+ 1.5$</span>",
+                "$2x \\color{#ef4444}{\\cancel{- 1.5}} \\color{#dc2626}{\\cancel{+ 1.5}} = 4.5 \\color{#dc2626}{+ 1.5}$",
                 "$2x = 6$",
-                "$\\frac{\\text{<span class='cancel-red'>2</span>}x}{\\text{<span class='cancel-red op-red'>2</span>}} = \\frac{6}{\\text{<span class='op-red'>2</span>}}$",
+                "$\\frac{\\color{#ef4444}{\\cancel{2}}x}{\\color{#ef4444}{\\cancel{2}}} = \\frac{6}{\\color{#dc2626}{2}}$",
                 "$x = 3$"
               ]
             },
@@ -163,9 +166,9 @@ window.LESSON_DATA = {
               prompt: "Two-step with a negative coefficient",
               equation: "$-3x + 7 = 19$",
               steps: [
-                "$-3x$ <span class='cancel-red'>$+ 7$</span> <span class='cancel-red op-red'>$- 7$</span> $= 19$ <span class='op-red'>$- 7$</span>",
+                "$-3x \\color{#ef4444}{\\cancel{+ 7}} \\color{#dc2626}{\\cancel{- 7}} = 19 \\color{#dc2626}{- 7}$",
                 "$-3x = 12$",
-                "$\\frac{\\text{<span class='cancel-red'>-3</span>}x}{\\text{<span class='cancel-red op-red'>-3</span>}} = \\frac{12}{\\text{<span class='op-red'>-3</span>}}$",
+                "$\\frac{\\color{#ef4444}{\\cancel{-3}}x}{\\color{#ef4444}{\\cancel{-3}}} = \\frac{12}{\\color{#dc2626}{-3}}$",
                 "$x = -4$"
               ]
             }
@@ -188,9 +191,9 @@ window.LESSON_DATA = {
               prompt: "Fraction equation",
               equation: "$\\frac{x}{2} + 3 = 7$",
               steps: [
-                "$\\frac{x}{2}$ <span class='cancel-red'>$+ 3$</span> <span class='cancel-red op-red'>$- 3$</span> $= 7$ <span class='op-red'>$- 3$</span>",
+                "$\\frac{x}{2} \\color{#ef4444}{\\cancel{+ 3}} \\color{#dc2626}{\\cancel{- 3}} = 7 \\color{#dc2626}{- 3}$",
                 "$\\frac{x}{2} = 4$",
-                "<span class='cancel-red op-red'>$2 \\times$</span> $\\frac{x}{\\text{<span class='cancel-red'>2</span>}} = 4$ <span class='op-red'>$\\times 2$</span>",
+                "$\\color{#ef4444}{\\cancel{2}} \\times \\frac{x}{\\color{#ef4444}{\\cancel{2}}} = 4 \\color{#dc2626}{\\times 2}$",
                 "$x = 8$"
               ]
             }
@@ -213,7 +216,7 @@ window.LESSON_DATA = {
               prompt: "Phone Plan Problem",
               equation: "$0.10x + 25 = 40$",
               steps: [
-                "$0.10x$ <span class='cancel-red'>$+ 25$</span> <span class='cancel-red op-red'>$- 25$</span> $= 40$ <span class='op-red'>$- 25$</span>",
+                "$0.10x \\color{#ef4444}{\\cancel{+ 25}} \\color{#dc2626}{\\cancel{- 25}} = 40 \\color{#dc2626}{- 25}$",
                 "$0.10x = 15$",
                 "$x = \\frac{15}{0.10} = 150$"
               ]
@@ -248,12 +251,23 @@ window.LESSON_DATA = {
           keyRule: "$a(b + c) = ab + ac$.",
           visual: `
             <svg viewBox="0 0 380 120" width="360" height="114" style="max-width:100%;">
-              <g filter="url(#dropShadow)">
+              <defs>
+                <linearGradient id="w2indigo" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#312e81"/>
+                </linearGradient>
+                <linearGradient id="w2green" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#047857"/>
+                </linearGradient>
+                <filter id="w2shadow" x="-15%" y="-15%" width="140%" height="140%">
+                  <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.28"/>
+                </filter>
+              </defs>
+              <g filter="url(#w2shadow)">
                 <polygon points="75,38 87,26 207,26 195,38" fill="#c7d2fe"/>
-                <rect x="75" y="38" width="120" height="64" fill="url(#indigo3d)"/>
+                <rect x="75" y="38" width="120" height="64" fill="url(#w2indigo)"/>
                 <polygon points="195,38 207,26 317,26 305,38" fill="#a7f3d0"/>
                 <polygon points="305,38 317,26 317,90 305,102" fill="#065f46"/>
-                <rect x="195" y="38" width="110" height="64" fill="url(#greenSphere)"/>
+                <rect x="195" y="38" width="110" height="64" fill="url(#w2green)"/>
               </g>
               <text x="50" y="77" text-anchor="middle" fill="#1e293b" font-size="22" font-weight="bold">3</text>
               <text x="142" y="21" text-anchor="middle" fill="#4f46e5" font-size="18" font-weight="bold" font-style="italic">x</text>
@@ -269,9 +283,9 @@ window.LESSON_DATA = {
               equation: "$3(x + 2) = 18$",
               steps: [
                 "$3x + 6 = 18$",
-                "$3x$ <span class='cancel-red'>$+ 6$</span> <span class='cancel-red op-red'>$- 6$</span> $= 18$ <span class='op-red'>$- 6$</span>",
+                "$3x \\color{#ef4444}{\\cancel{+ 6}} \\color{#dc2626}{\\cancel{- 6}} = 18 \\color{#dc2626}{- 6}$",
                 "$3x = 12$",
-                "$\\frac{\\text{<span class='cancel-red'>3</span>}x}{\\text{<span class='cancel-red op-red'>3</span>}} = \\frac{12}{\\text{<span class='op-red'>3</span>}}$",
+                "$\\frac{\\color{#ef4444}{\\cancel{3}}x}{\\color{#ef4444}{\\cancel{3}}} = \\frac{12}{\\color{#dc2626}{3}}$",
                 "$x = 4$"
               ]
             }
@@ -295,7 +309,7 @@ window.LESSON_DATA = {
               equation: "$-2(x - 3) = 10$",
               steps: [
                 "$-2x + 6 = 10$",
-                "$-2x$ <span class='cancel-red'>$+ 6$</span> <span class='cancel-red op-red'>$- 6$</span> $= 10$ <span class='op-red'>$- 6$</span>",
+                "$-2x \\color{#ef4444}{\\cancel{+ 6}} \\color{#dc2626}{\\cancel{- 6}} = 10 \\color{#dc2626}{- 6}$",
                 "$-2x = 4$",
                 "$x = -2$"
               ]
@@ -404,7 +418,7 @@ window.LESSON_DATA = {
               prompt: "Solve with $x$ on both sides",
               equation: "$4x + 2 = 2x + 10$",
               steps: [
-                "$4x$ <span class='op-red'>$- 2x$</span> $+ 2 =$ <span class='cancel-red'>$2x$</span> <span class='cancel-red op-red'>$- 2x$</span> $+ 10$",
+                "$4x \\color{#dc2626}{- 2x} + 2 = \\color{#ef4444}{\\cancel{2x}} \\color{#dc2626}{\\cancel{- 2x}} + 10$",
                 "$2x + 2 = 10$",
                 "$2x = 8 \\rightarrow x = 4$"
               ]
@@ -531,11 +545,19 @@ window.LESSON_DATA = {
           keyRule: "OPEN circle ($\\circ$) for $<$ or $>$. CLOSED circle ($\\bullet$) for $\\le$ or $\\ge$.",
           visual: `
             <svg viewBox="0 0 380 80" width="360" height="76" style="max-width:100%;">
-              <g filter="url(#dropShadow)">
+              <defs>
+                <linearGradient id="w4indigo" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#312e81"/>
+                </linearGradient>
+                <filter id="w4shadow" x="-15%" y="-15%" width="140%" height="140%">
+                  <feDropShadow dx="2" dy="3" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.25"/>
+                </filter>
+              </defs>
+              <g filter="url(#w4shadow)">
                 <rect x="20" y="34" width="340" height="8" rx="4" fill="#cbd5e1"/>
-                <rect x="135" y="33" width="215" height="10" rx="5" fill="url(#indigo3d)"/>
+                <rect x="135" y="33" width="215" height="10" rx="5" fill="url(#w4indigo)"/>
                 <polygon points="362,38 342,26 342,50" fill="#4f46e5"/>
-                <circle cx="135" cy="38" r="10" fill="url(#indigo3d)"/>
+                <circle cx="135" cy="38" r="10" fill="url(#w4indigo)"/>
               </g>
               <text x="135" y="68" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="bold">−2</text>
               <text x="205" y="68" text-anchor="middle" fill="#64748b" font-size="13">0</text>
