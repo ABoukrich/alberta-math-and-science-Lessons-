@@ -2,65 +2,131 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Teacher Grade Decoder</title>
+  <title>Bulk Class Grade Decoder</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 2rem; }
-    .card { max-width: 680px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 1.75rem; box-shadow: 0 10px 25px -10px rgba(15,23,42,0.12); }
-    h1 { margin: 0 0 0.4rem; color: #1e293b; font-size: 1.4rem; }
+    .card { max-width: 820px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 1.75rem; box-shadow: 0 10px 25px -10px rgba(15,23,42,0.12); }
+    h1 { margin: 0 0 0.4rem; color: #1e293b; font-size: 1.45rem; }
     p { margin: 0 0 1rem; color: #475569; font-size: 0.95rem; }
-    textarea { width: 100%; height: 90px; padding: 0.75rem; border: 2px solid #cbd5e1; border-radius: 10px; font-family: monospace; font-size: 0.9rem; box-sizing: border-box; }
-    button { margin-top: 0.75rem; background: #4f46e5; color: #fff; border: none; padding: 0.65rem 1.25rem; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+    textarea { width: 100%; height: 150px; padding: 0.75rem; border: 2px solid #cbd5e1; border-radius: 10px; font-family: monospace; font-size: 0.9rem; box-sizing: border-box; }
+    .btn-row { display: flex; gap: 0.6rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    button { background: #4f46e5; color: #fff; border: none; padding: 0.65rem 1.25rem; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
     button:hover { background: #4338ca; }
-    .result { margin-top: 1.25rem; padding: 1rem 1.25rem; background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 12px; display: none; }
-    .score { font-size: 1.35rem; font-weight: 800; color: #065f46; margin-bottom: 0.5rem; }
-    .grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
-    .pill { background: #fff; border: 1px solid #a7f3d0; padding: 0.35rem 0.7rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; }
-    .error { margin-top: 1rem; color: #dc2626; font-weight: 600; display: none; }
+    .btn-clear { background: #e2e8f0; color: #334155; }
+    .btn-clear:hover { background: #cbd5e1; }
+    .btn-copy { background: #059669; }
+    .btn-copy:hover { background: #047857; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; font-size: 0.92rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.6rem 0.75rem; text-align: left; }
+    th { background: #eef2ff; color: #312e81; font-weight: 700; }
+    tr:nth-child(even) { background: #f8fafc; }
+    .empty { margin-top: 1rem; color: #dc2626; font-weight: 600; display: none; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>🔐 Teacher Grade Decoder</h1>
-    <p>Paste a student's <strong>Submission Ref</strong> code from their PDF or email below to see their weighted grade.</p>
-    <textarea id="codeInput" placeholder="Paste code here (e.g. U0NPUkU9MTAvMTV8...)"></textarea>
-    <button onclick="decodeCode()">Decode Grade</button>
-    <div class="error" id="errBox">Invalid code. Make sure you copied the full Submission Ref string with no extra words.</div>
-    <div class="result" id="resBox">
-      <div class="score" id="scoreText"></div>
-      <div class="grid" id="detailGrid"></div>
+    <h1>🔐 Bulk Class Grade Decoder</h1>
+    <p>Paste <strong>one or many</strong> student emails (or just their <code>Submission Ref</code> codes) below—one per block or line. It will automatically extract every grade into a table.</p>
+    <textarea id="bulkInput" placeholder="Paste student email(s) or Submission Ref code(s) here..."></textarea>
+    <div class="btn-row">
+      <button onclick="decodeAll()">Decode All Grades</button>
+      <button class="btn-copy" id="copyBtn" style="display:none;" onclick="copyTable()">📋 Copy Table for Spreadsheet</button>
+      <button class="btn-clear" onclick="clearAll()">Clear</button>
     </div>
+    <div class="empty" id="errBox">No valid Submission Ref codes found. Make sure you copied the full Base64 code from the student email or PDF.</div>
+    <table id="gradeTable" style="display:none;">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Student Name</th>
+          <th>Weighted Score</th>
+          <th>Percentage</th>
+          <th>Per-Question Breakdown</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
   </div>
 
   <script>
-    function decodeCode() {
-      const raw = document.getElementById("codeInput").value.trim();
+    function decodeAll() {
+      const text = document.getElementById("bulkInput").value;
       const err = document.getElementById("errBox");
-      const res = document.getElementById("resBox");
+      const table = document.getElementById("gradeTable");
+      const copyBtn = document.getElementById("copyBtn");
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
       err.style.display = "none";
-      res.style.display = "none";
-      if (!raw) return;
+      table.style.display = "none";
+      copyBtn.style.display = "none";
 
-      try {
-        const decoded = decodeURIComponent(escape(atob(raw)));
-        const [scorePart, detailPart] = decoded.split("|");
-        const scoreStr = scorePart.replace("SCORE=", "");
-        const [earned, possible] = scoreStr.split("/").map(Number);
-        const pct = possible ? Math.round((earned / possible) * 100) : 0;
+      // Split into chunks if multiple emails are pasted
+      const blocks = text.split(/(?=Student Name:)/i);
+      const rows = [];
 
-        document.getElementById("scoreText").textContent = `Weighted Score: ${earned} / ${possible} (${pct}%)`;
-        const grid = document.getElementById("detailGrid");
-        grid.innerHTML = "";
-        (detailPart || "").split(",").forEach(item => {
-          if (!item) return;
-          const div = document.createElement("div");
-          div.className = "pill";
-          div.textContent = item;
-          grid.appendChild(div);
+      blocks.forEach(block => {
+        const nameMatch = block.match(/Student Name:\s*([^\n\r]+)/i);
+        const studentName = nameMatch && nameMatch[1].trim() ? nameMatch[1].trim() : "Unknown Student";
+
+        // Find any Base64 strings that decode to SCORE=...
+        const candidates = block.match(/[A-Za-z0-9+/=]{20,}/g) || [];
+        candidates.forEach(code => {
+          try {
+            const decoded = decodeURIComponent(escape(atob(code)));
+            if (decoded.startsWith("SCORE=")) {
+              const [scorePart, detailPart] = decoded.split("|");
+              const scoreStr = scorePart.replace("SCORE=", "");
+              const [earned, possible] = scoreStr.split("/").map(Number);
+              const pct = possible ? Math.round((earned / possible) * 100) : 0;
+              rows.push({
+                name: studentName,
+                score: `${earned} / ${possible}`,
+                pct: `${pct}%`,
+                detail: (detailPart || "").split(",").join(", ")
+              });
+            }
+          } catch (e) { /* ignore non-code strings */ }
         });
-        res.style.display = "block";
-      } catch (e) {
+      });
+
+      if (rows.length === 0) {
         err.style.display = "block";
+        return;
       }
+
+      rows.forEach((r, i) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${i + 1}</td>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.score}</td>
+          <td>${r.pct}</td>
+          <td>${r.detail}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      table.style.display = "table";
+      copyBtn.style.display = "inline-block";
+    }
+
+    function copyTable() {
+      const rows = Array.from(document.querySelectorAll("#gradeTable tr"));
+      const tsv = rows.map(row =>
+        Array.from(row.querySelectorAll("th, td")).map(cell => cell.innerText).join("\t")
+      ).join("\n");
+      navigator.clipboard.writeText(tsv).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "✅ Copied!";
+        setTimeout(() => { btn.textContent = "📋 Copy Table for Spreadsheet"; }, 1800);
+      });
+    }
+
+    function clearAll() {
+      document.getElementById("bulkInput").value = "";
+      document.getElementById("gradeTable").style.display = "none";
+      document.getElementById("copyBtn").style.display = "none";
+      document.getElementById("errBox").style.display = "none";
     }
   </script>
 </body>
