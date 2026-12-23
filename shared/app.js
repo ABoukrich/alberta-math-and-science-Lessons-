@@ -1,4 +1,4 @@
-// Shared Week-by-Week Digital Textbook Engine (Formative Assessment Mode + Hidden Grades + PDF Export + Email to Teacher)
+// Shared Week-by-Week Digital Textbook Engine (Formative Assessment Mode + PDF Export + Direct Grade Email)
 (function () {
   const TEACHER_EMAIL = "ali.boukrich@fmpsd.ab.ca";
   const data = window.LESSON_DATA;
@@ -51,7 +51,7 @@
     return 1;
   }
 
-  // Track student's selected answers (never shown as right/wrong to student)
+  // Track student's selected answers (never shown as right/wrong on the page)
   const studentAnswers = {}; // key: `${activeWeek}-${di}-${pi}` => optionIndex
 
   const extraStyle = document.createElement("style");
@@ -123,7 +123,7 @@
   `;
   document.head.appendChild(extraStyle);
 
-  // Open a clean printable PDF worksheet with student's answers + HIDDEN teacher verification code
+  // Open a clean printable PDF worksheet with student's answers
   function downloadPracticePDF(dayObj, di, items) {
     const win = window.open("", "_blank");
     if (!win) {
@@ -131,18 +131,10 @@
       return;
     }
 
-    let earned = 0;
-    let possible = 0;
-    const detail = [];
-
     const questionsHtml = items.map((p, pi) => {
       const pts = getPoints(p.level);
-      possible += pts;
       const key = `${activeWeek}-${di}-${pi}`;
       const chosen = studentAnswers[key];
-      const isAnswered = chosen !== undefined;
-      if (isAnswered && chosen === p.answer) earned += pts;
-      detail.push(`Q${pi + 1}:${isAnswered ? String.fromCharCode(65 + chosen) : "-"}(${pts}pt)`);
 
       return `
         <div class="q-block">
@@ -161,10 +153,6 @@
         </div>
       `;
     }).join("");
-
-    // Encoded teacher-only grade code (not readable as a plain score by students)
-    const rawPayload = `SCORE=${earned}/${possible}|${detail.join(",")}`;
-    const teacherCode = btoa(unescape(encodeURIComponent(rawPayload)));
 
     win.document.write(`
       <!DOCTYPE html>
@@ -186,7 +174,6 @@
           .choices { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; font-size: 0.98rem; }
           .choice.chosen { font-weight: 800; color: #3730a3; }
           .work-space { border-top: 1px dashed #94a3b8; margin-top: 8px; padding-top: 6px; height: 68px; font-size: 0.8rem; color: #64748b; }
-          .teacher-box { margin-top: 20px; padding: 10px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.72rem; color: #64748b; word-break: break-all; }
           .print-bar { text-align: right; margin-bottom: 16px; }
           .print-btn { background: #0284c7; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
           @media print { .print-bar { display: none; } }
@@ -206,9 +193,6 @@
           </div>
         </div>
         ${questionsHtml}
-        <div class="teacher-box">
-          <strong>Submission Ref (For Teacher Use Only):</strong><br>${teacherCode}
-        </div>
       </body>
       </html>
     `);
@@ -409,7 +393,7 @@
               <div class="practice-header">
                 <div>
                   <h3>📝 Daily Practice — Formative Assessment (${items.length} Questions)</h3>
-                  <div class="practice-note">Select an answer for each question. Results are hidden and graded by your teacher after you submit.</div>
+                  <div class="practice-note">Select an answer for each question. Results are graded by your teacher after you submit.</div>
                 </div>
                 <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
                   <button class="btn-pdf" data-pdf-di="${di}">📄 Download Practice Sheet (PDF)</button>
@@ -456,7 +440,6 @@
         const items = getDayPractices(dayObj);
         let earned = 0, possible = 0;
         const lines = [];
-        const detail = [];
 
         items.forEach((p, pi) => {
           const pts = getPoints(p.level);
@@ -465,17 +448,16 @@
           const isAnswered = chosen !== undefined;
           if (isAnswered && chosen === p.answer) earned += pts;
           const letter = isAnswered ? String.fromCharCode(65 + chosen) : "Not answered";
-          lines.push(`Q${pi + 1} (${p.level || "Warm-up"}): ${letter}`);
-          detail.push(`Q${pi + 1}:${isAnswered ? String.fromCharCode(65 + chosen) : "-"}(${pts}pt)`);
+          lines.push(`Q${pi + 1} (${p.level || "Warm-up"} - ${pts}pt): ${letter}`);
         });
 
-        const teacherCode = btoa(unescape(encodeURIComponent(`SCORE=${earned}/${possible}|${detail.join(",")}`)));
-        const subject = encodeURIComponent(`${data.course} - ${dayObj.topic} (Formative Practice)`);
+        const pct = possible ? Math.round((earned / possible) * 100) : 0;
+        const subject = encodeURIComponent(`${data.course} - ${dayObj.topic} | Score: ${earned}/${possible} (${pct}%)`);
         const body = encodeURIComponent(
           `Student Name: \n\n` +
+          `Grade: ${earned} / ${possible} (${pct}%)\n\n` +
           `Selected Answers:\n${lines.join("\n")}\n\n` +
-          `Please remember to attach your saved PDF worksheet before sending.\n\n` +
-          `Submission Ref (Teacher Use Only):\n${teacherCode}`
+          `Please remember to attach your saved PDF worksheet before sending.`
         );
         window.location.href = `mailto:${TEACHER_EMAIL}?subject=${subject}&body=${body}`;
       });
@@ -525,7 +507,7 @@
       });
     });
 
-    // Save selected answer neutrally — NEVER reveal right or wrong to student
+    // Save selected answer neutrally — never reveal right or wrong on the page
     el.querySelectorAll(".practice-opt").forEach(btn => {
       btn.addEventListener("click", () => {
         const di = Number(btn.dataset.di);
