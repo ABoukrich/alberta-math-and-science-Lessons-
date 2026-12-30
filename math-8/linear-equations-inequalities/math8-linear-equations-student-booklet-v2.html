@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math 8 Student Work Booklet v2 — Linear Equations &amp; Inequalities (Expanded)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2c5282;
+      --accent: #0d9488;
+      --accent-soft: #e6fffa;
+      --bg: #f1f5f9;
+      --paper: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Sticky toolbar (hidden when printing) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .toolbar-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-pdf {
+      background: #10b981;
+      color: #fff;
+    }
+
+    .btn-pdf:hover {
+      background: #059669;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Page container */
+    .booklet {
+      max-width: 850px;
+      margin: 24px auto 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 0 12px;
+    }
+
+    .page {
+      background: var(--paper);
+      padding: 34px 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+      position: relative;
+    }
+
+    .page-footer {
+      margin-top: 22px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Cover header */
+    .cover {
+      text-align: center;
+      border-top: 8px solid var(--primary);
+      padding-top: 44px;
+      padding-bottom: 44px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 16px;
+    }
+
+    .cover h1 {
+      font-size: 2.3rem;
+      color: var(--primary);
+      margin: 0 0 10px;
+    }
+
+    .cover h2 {
+      font-size: 1.2rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin: 0 0 28px;
+    }
+
+    .student-info {
+      max-width: 520px;
+      margin: 0 auto 28px;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 24px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: baseline;
+      margin: 10px 0;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .info-line {
+      flex: 1;
+      border-bottom: 1.5px solid #475569;
+      min-height: 20px;
+    }
+
+    .toc {
+      max-width: 620px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .toc h3 {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .toc table {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .toc th, .toc td {
+      text-align: left;
+      padding: 6px 10px;
+    }
+
+    /* Section typography */
+    .section-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 1.42rem;
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    h3 {
+      color: var(--primary-light);
+      margin: 16px 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .concept-box {
+      background: #f0f9ff;
+      border-left: 4px solid var(--primary-light);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin: 10px 0 14px;
+      font-size: 0.95rem;
+    }
+
+    .concept-box ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .example-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 10px 0 14px;
+      font-size: 0.95rem;
+    }
+
+    .example-label {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .note-box {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      border-radius: 0 6px 6px 0;
+      margin: 10px 0 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .problem-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      background: #fff;
+      page-break-inside: avoid;
+    }
+
+    .problem-num {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+
+    .math {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .work-space {
+      height: 54px;
+      border-bottom: 1px dashed #cbd5e1;
+      margin-top: 6px;
+      background-image: linear-gradient(to bottom, transparent 26px, #e2e8f0 27px);
+      background-size: 100% 27px;
+    }
+
+    .work-space.tall {
+      height: 82px;
+    }
+
+    .answer-line {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .answer-line span {
+      display: inline-block;
+      border-bottom: 1.5px solid #334155;
+      min-width: 100px;
+      margin-left: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #e2e8f0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .number-line {
+      margin: 8px 0 2px;
+      text-align: center;
+    }
+
+    .checklist-table td {
+      text-align: left;
+      padding: 8px 10px;
+    }
+
+    .checkbox-col {
+      text-align: center !important;
+      width: 90px;
+    }
+
+    /* Answer key */
+    .answer-key {
+      display: none;
+    }
+
+    .answer-key.visible {
+      display: block;
+    }
+
+    .key-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .key-item strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 2px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 2px;
+    }
+
+    /* Print / PDF styling */
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .booklet {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+      }
+
+      .page {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        padding: 16px 22px;
+        page-break-after: always;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP TOOLBAR -->
+  <div class="toolbar">
+    <div class="toolbar-title">Math 8 Student Work Booklet v2: Linear Equations &amp; Inequalities (15 Pages + Answer Key)</div>
+    <div class="toolbar-actions">
+      <button class="btn btn-secondary" onclick="toggleAnswers()" id="toggleKeyBtn">Show Answer Key</button>
+      <button class="btn btn-pdf" onclick="window.print()">Download / Save as PDF</button>
+    </div>
+  </div>
+
+  <main class="booklet">
+
+    <!-- PAGE 1: COVER -->
+    <section class="page cover">
+      <div class="badge">Alberta Math 8 &bull; Expanded Student Work Booklet</div>
+      <h1>Linear Equations &amp; Inequalities</h1>
+      <h2>Complete Concept Notes, Worked Examples &amp; Extra Practice</h2>
+
+      <div class="student-info">
+        <div class="info-row"><span>Student Name:</span><span class="info-line"></span></div>
+        <div class="info-row"><span>Class / Period:</span><span class="info-line"></span></div>
+        <div class="info-row"><span>Teacher:</span><span class="info-line"></span></div>
+        <div class="info-row"><span>Date Started:</span><span class="info-line"></span></div>
+      </div>
+
+      <div class="toc">
+        <h3>Table of Contents</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Topic / Section</th>
+              <th>Pages</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Topic 1:</strong> Variables, Expressions &amp; Translating Words</td><td>Pages 2–3</td></tr>
+            <tr><td><strong>Topic 2:</strong> Solving One-Step Linear Equations</td><td>Pages 4–5</td></tr>
+            <tr><td><strong>Topic 3:</strong> Solving Two-Step Linear Equations</td><td>Pages 6–7</td></tr>
+            <tr><td><strong>Topic 4:</strong> Distributive Property &amp; Equations with Brackets</td><td>Pages 8–9</td></tr>
+            <tr><td><strong>Topic 5:</strong> Word Problems &amp; Real-Life Modeling</td><td>Pages 10–11</td></tr>
+            <tr><td><strong>Topic 6:</strong> Linear Inequalities &amp; Number Line Graphing</td><td>Pages 12–13</td></tr>
+            <tr><td><strong>Unit Review:</strong> Mixed Practice &amp; Self-Assessment</td><td>Pages 14–15</td></tr>
+            <tr><td><strong>Answer Key:</strong> Toggleable via Toolbar Button</td><td>Pages 16–17</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE 2: TOPIC 1 LESSON -->
+    <section class="page">
+      <div class="section-header">
+        <h2>Topic 1: Variables, Expressions &amp; Equations</h2>
+        <span class="section-tag">Page 2 &bull; Concept &amp; Guided Practice</span>
+      </div>
+
+      <div class="concept-box">
+        <strong>Key Definitions:</strong>
+        <ul>
+          <li><strong>Variable:</strong> A letter (like <span class="math">x</span>, <span class="math">n</span>, or <span class="math">t</span>) that represents an unknown number.</li>
+          <li><strong>Algebraic Expression:</strong> A mathematical phrase with numbers, variables, and operations (e.g., <span class="math">3x + 5</span>). It has <em>no</em> equals sign.</li>
+          <li><strong>Linear Equation:</strong> A statement showing two expressions are equal (e.g., <span class="math">3x + 5 = 17</span>). The variable has an exponent of 1.</li>
+          <li><strong>Solution:</strong> The value of the variable that makes the equation true.</li>
+        </ul>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">Worked Example</div>
+        Is <span class="math">x = 4</span> a solution to <span class="math">2x + 3 = 11</span>?<br />
+        Substitute <span class="math">x = 4</span>: &nbsp; <span class="math">2(4) + 3 = 8 + 3 = 11</span>. Since <span class="math">11 = 11</span>, <strong>yes, it is a solution!</strong>
+      </div>
+
+      <h3>Practice A: Translate Words into Equations</h3>
+      <div class="grid-2">
+        <div class="problem-card">
+          <div class="problem-num">1. A number increased by 7 is 19.</div>
+          <div class="answer-line">Equation:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">2. Four times a number equals 36.</div>
+          <div class="answer-line">Equation:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">3. Five less than twice a number is 13.</div>
+          <div class="answer-line">Equation:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">4. A number divided by 3, plus 2, is 8.</div>
+          <div class="answer-line">Equation:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">5. Nine subtracted from a number is 14.</div>
+          <div class="answer-line">Equation:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">6. Triple a number increased by 6 is 24.</div>
+          <div class="answer-line">Equation:<span></span></div>
+        </div>
+      </div>
+
+      <div class="page-footer"><span>Math 8 &bull; Linear Equations &amp; Inequalities</span><span>Page 2</span></div>
+    </section>
+
+    <!-- PAGE 3: TOPIC 1 EXTRA PRACTICE -->
+    <section class="page">
+      <div class="section-header">
+        <h2>Topic 1: Extra Practice — Checking Solutions</h2>
+        <span class="section-tag">Page 3 &bull; Skill Drill</span>
+      </div>
+
+      <h3>Practice B: Check If the Given Value Is a Solution (Show Substitution)</h3>
+      <div class="grid-2">
+        <div class="problem-card">
+          <div class="problem-num">7. <span class="math">x + 9 = 15</span>; test <span class="math">x = 6</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">Yes / No:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">8. <span class="math">3n - 4 = 14</span>; test <span class="math">n = 5</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">Yes / No:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">9. <span class="math">20 - 2p = 10</span>; test <span class="math">p = 5</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">Yes / No:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">10. <span class="math">k / 4 + 1 = 6</span>; test <span class="math">k = 20</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">Yes / No:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">11. <span class="math">5a - 2 = 18</span>; test <span class="math">a = 4</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">Yes / No:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">12. <span class="math">-2y + 7 = 1</span>; test <span class="math">y = 3</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">Yes / No:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">13. <span class="math">4(x - 1) = 12</span>; test <span class="math">x = 4</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">Yes / No:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">14. <span class="math">m / 3 - 5 = -2</span>; test <span class="math">m = 12</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">Yes / No:<span></span></div>
+        </div>
+      </div>
+
+      <div class="page-footer"><span>Math 8 &bull; Linear Equations &amp; Inequalities</span><span>Page 3</span></div>
+    </section>
+
+    <!-- PAGE 4: TOPIC 2 LESSON -->
+    <section class="page">
+      <div class="section-header">
+        <h2>Topic 2: Solving One-Step Linear Equations</h2>
+        <span class="section-tag">Page 4 &bull; Addition &amp; Subtraction</span>
+      </div>
+
+      <div class="concept-box">
+        <strong>Golden Rule of Equations:</strong> Whatever operation you do to one side of the equation, you must do the <strong>exact same operation</strong> to the other side to keep it balanced.
+        <ul>
+          <li>Undo <strong>addition</strong> with <strong>subtraction</strong>.</li>
+          <li>Undo <strong>subtraction</strong> with <strong>addition</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">Worked Example</div>
+        Solve <span class="math">x - 8 = 12</span> &rarr; Add 8 to both sides &rarr; <span class="math">x = 20</span>
+      </div>
+
+      <h3>Practice A: Addition &amp; Subtraction One-Step Equations</h3>
+      <div class="grid-2">
+        <div class="problem-card">
+          <div class="problem-num">1. <span class="math">x + 12 = 27</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">x =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">2. <span class="math">y - 9 = 14</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">y =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">3. <span class="math">a + 18 = 5</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">a =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">4. <span class="math">b - 11 = -4</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">b =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">5. <span class="math">c + 25 = 19</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">c =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">6. <span class="math">d - 16 = -9</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">d =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">7. <span class="math">15 = n + 22</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">n =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">8. <span class="math">-7 = p - 13</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">p =<span></span></div>
+        </div>
+      </div>
+
+      <div class="page-footer"><span>Math 8 &bull; Linear Equations &amp; Inequalities</span><span>Page 4</span></div>
+    </section>
+
+    <!-- PAGE 5: TOPIC 2 EXTRA PRACTICE -->
+    <section class="page">
+      <div class="section-header">
+        <h2>Topic 2: One-Step Equations (Multiply &amp; Divide)</h2>
+        <span class="section-tag">Page 5 &bull; Extra Practice</span>
+      </div>
+
+      <div class="concept-box">
+        <strong>Inverse Operations:</strong>
+        <ul>
+          <li>Undo <strong>multiplication</strong> with <strong>division</strong>.</li>
+          <li>Undo <strong>division</strong> with <strong>multiplication</strong>.</li>
+        </ul>
+      </div>
+
+      <h3>Practice B: Multiplication &amp; Division One-Step Equations</h3>
+      <div class="grid-2">
+        <div class="problem-card">
+          <div class="problem-num">9. <span class="math">6n = 54</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">n =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">10. <span class="math">-4x = 32</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">x =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">11. <span class="math">m / 5 = 7</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">m =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">12. <span class="math">t / (-3) = 9</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">t =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">13. <span class="math">9k = -63</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">k =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">14. <span class="math">-7w = -49</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">w =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">15. <span class="math">r / 6 = -4</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">r =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">16. <span class="math">h / (-8) = -5</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">h =<span></span></div>
+        </div>
+      </div>
+
+      <div class="page-footer"><span>Math 8 &bull; Linear Equations &amp; Inequalities</span><span>Page 5</span></div>
+    </section>
+
+    <!-- PAGE 6: TOPIC 3 LESSON -->
+    <section class="page">
+      <div class="section-header">
+        <h2>Topic 3: Solving Two-Step Linear Equations</h2>
+        <span class="section-tag">Page 6 &bull; Reverse BEDMAS</span>
+      </div>
+
+      <div class="concept-box">
+        <strong>Two-Step Strategy:</strong>
+        <ul>
+          <li><strong>Step 1:</strong> Undo addition or subtraction first to isolate the variable term.</li>
+          <li><strong>Step 2:</strong> Undo multiplication or division to isolate the variable.</li>
+          <li><strong>Step 3:</strong> Check your answer by substituting it back into the original equation.</li>
+        </ul>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">Worked Example</div>
+        Solve <span class="math">3x - 7 = 14</span> &rarr; Add 7: <span class="math">3x = 21</span> &rarr; Divide by 3: <span class="math">x = 7</span> &rarr; Check: <span class="math">3(7) - 7 = 14</span> &#10003;
+      </div>
+
+      <h3>Practice A: Standard Two-Step Equations</h3>
+      <div class="grid-2">
+        <div class="problem-card">
+          <div class="problem-num">1. <span class="math">2x + 5 = 19</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">x =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">2. <span class="math">4n - 9 = 23</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">n =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">3. <span class="math">5y + 12 = -8</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">y =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">4. <span class="math">-3p + 4 = 19</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">p =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">5. <span class="math">7a - 11 = 10</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">a =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">6. <span class="math">-6b - 5 = 13</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">b =<span></span></div>
+        </div>
+      </div>
+
+      <div class="page-footer"><span>Math 8 &bull; Linear Equations &amp; Inequalities</span><span>Page 6</span></div>
+    </section>
+
+    <!-- PAGE 7: TOPIC 3 EXTRA PRACTICE -->
+    <section class="page">
+      <div class="section-header">
+        <h2>Topic 3: Two-Step Equations with Division</h2>
+        <span class="section-tag">Page 7 &bull; Extra Practice</span>
+      </div>
+
+      <h3>Practice B: Solve and Check</h3>
+      <div class="grid-2">
+        <div class="problem-card">
+          <div class="problem-num">7. <span class="math">x / 2 + 6 = 11</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">x =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">8. <span class="math">m / 4 - 3 = 2</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">m =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">9. <span class="math">k / 3 + 7 = 4</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">k =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">10. <span class="math">w / (-2) - 5 = 1</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">w =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">11. <span class="math">15 = 3c + 3</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">c =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">12. <span class="math">-10 = 2d - 18</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">d =<span></span></div>
+        </div>
+      </div>
+
+      <div class="page-footer"><span>Math 8 &bull; Linear Equations &amp; Inequalities</span><span>Page 7</span></div>
+    </section>
+
+    <!-- PAGE 8: TOPIC 4 LESSON -->
+    <section class="page">
+      <div class="section-header">
+        <h2>Topic 4: Distributive Property &amp; Brackets</h2>
+        <span class="section-tag">Page 8 &bull; Expanding &amp; Solving</span>
+      </div>
+
+      <div class="concept-box">
+        <strong>Distributive Property:</strong> Multiply the term outside the brackets by <em>every</em> term inside:
+        <br /><span class="math">a(b + c) = ab + ac</span> &nbsp;&nbsp;and&nbsp;&nbsp; <span class="math">a(b - c) = ab - ac</span>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">Worked Example</div>
+        Solve <span class="math">2(x + 4) = 18</span> &rarr; Expand: <span class="math">2x + 8 = 18</span> &rarr; Subtract 8: <span class="math">2x = 10</span> &rarr; Divide by 2: <span class="math">x = 5</span>
+      </div>
+
+      <h3>Practice A: Expand First, Then Solve</h3>
+      <div class="grid-2">
+        <div class="problem-card">
+          <div class="problem-num">1. <span class="math">3(x + 2) = 21</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">x =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">2. <span class="math">4(n - 5) = 12</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">n =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">3. <span class="math">-2(y + 6) = 10</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">y =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">4. <span class="math">5(2a - 1) = 35</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">a =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">5. <span class="math">6(k - 3) = -12</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">k =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">6. <span class="math">-3(2w + 4) = 18</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">w =<span></span></div>
+        </div>
+      </div>
+
+      <div class="page-footer"><span>Math 8 &bull; Linear Equations &amp; Inequalities</span><span>Page 8</span></div>
+    </section>
+
+    <!-- PAGE 9: TOPIC 4 EXTRA PRACTICE -->
+    <section class="page">
+      <div class="section-header">
+        <h2>Topic 4: Multi-Step Equations with Brackets</h2>
+        <span class="section-tag">Page 9 &bull; Challenge Practice</span>
+      </div>
+
+      <h3>Practice B: Expand, Combine Like Terms, and Solve</h3>
+      <div class="grid-2">
+        <div class="problem-card">
+          <div class="problem-num">7. <span class="math">3(x + 4) - 5 = 16</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">x =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">8. <span class="math">2(3m - 2) + 4 = 24</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">m =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">9. <span class="math">4(p + 1) + 2p = 22</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">p =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">10. <span class="math">5(a - 2) - 3a = 6</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">a =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">11. <span class="math">2(x + 3) + 3(x - 1) = 18</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">x =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">12. <span class="math">4(n + 2) - 2(n + 1) = 14</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">n =<span></span></div>
+        </div>
+      </div>
+
+      <div class="page-footer"><span>Math 8 &bull; Linear Equations &amp; Inequalities</span><span>Page 9</span></div>
+    </section>
+
+    <!-- PAGE 10: TOPIC 5 WORD PROBLEMS PART 1 -->
+    <section class="page">
+      <div class="section-header">
+        <h2>Topic 5: Word Problems &amp; Real-Life Modeling</h2>
+        <span class="section-tag">Page 10 &bull; Part 1</span>
+      </div>
+
+      <div class="concept-box">
+        <strong>4-Step Problem Solving Plan:</strong> (1) Define a variable &rarr; (2) Write an equation &rarr; (3) Solve step by step &rarr; (4) Write a sentence with units.
+      </div>
+
+      <div class="problem-card" style="margin-bottom:14px;">
+        <div class="problem-num">1. Gym Membership</div>
+        A gym charges a $25 sign-up fee plus $15 per month. If Sam paid $115 in total, for how many months did Sam join?
+        <div class="work-space tall"></div>
+        <div class="answer-line">Answer:<span></span></div>
+      </div>
+
+      <div class="problem-card" style="margin-bottom:14px;">
+        <div class="problem-num">2. Movie Tickets</div>
+        Maya bought 4 movie tickets and a $12 popcorn combo. She spent $60 in total. How much was each movie ticket?
+        <div class="work-space tall"></div>
+        <div class="answer-line">Answer:<span></span></div>
+      </div>
+
+      <div class="problem-card" style="margin-bottom:14px;">
+        <div class="problem-num">3. Perimeter of a Rectangle</div>
+        A rectangle has a width of 6 cm and a perimeter of 34 cm. Write and solve an equation to find its length.
+        <div class="work-space tall"></div>
+        <div class="answer-line">Answer:<span></span></div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-num">4. Consecutive Numbers</div>
+        The sum of two consecutive integers is 47. Write an equation and find both numbers.
+        <div class="work-space tall"></div>
+        <div class="answer-line">Answer:<span></span></div>
+      </div>
+
+      <div class="page-footer"><span>Math 8 &bull; Linear Equations &amp; Inequalities</span><span>Page 10</span></div>
+    </section>
+
+    <!-- PAGE 11: TOPIC 5 WORD PROBLEMS PART 2 -->
+    <section class="page">
+      <div class="section-header">
+        <h2>Topic 5: More Word Problems</h2>
+        <span class="section-tag">Page 11 &bull; Part 2</span>
+      </div>
+
+      <div class="problem-card" style="margin-bottom:14px;">
+        <div class="problem-num">5. Taxi Fare</div>
+        A taxi charges a $4.00 base fare plus $2.00 per kilometre. If Liam's ride cost $22.00, how many kilometres did he travel?
+        <div class="work-space tall"></div>
+        <div class="answer-line">Answer:<span></span></div>
+      </div>
+
+      <div class="problem-card" style="margin-bottom:14px;">
+        <div class="problem-num">6. Fundraiser Candles</div>
+        A school club sold 3 boxes of candles plus 5 single candles, selling 41 candles in total. How many candles are in each box?
+        <div class="work-space tall"></div>
+        <div class="answer-line">Answer:<span></span></div>
+      </div>
+
+      <div class="problem-card" style="margin-bottom:14px;">
+        <div class="problem-num">7. Saving for a Bike</div>
+        Noah already has $80 saved and saves $20 each week. How many weeks will it take him to save $240?
+        <div class="work-space tall"></div>
+        <div class="answer-line">Answer:<span></span></div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-num">8. Equal Cell Phone Plans (Challenge)</div>
+        Each of 3 friends bought a concert ticket and paid a $5 service fee. The total cost was $120. What was the price of one ticket?
+        <div class="work-space tall"></div>
+        <div class="answer-line">Answer:<span></span></div>
+      </div>
+
+      <div class="page-footer"><span>Math 8 &bull; Linear Equations &amp; Inequalities</span><span>Page 11</span></div>
+    </section>
+
+    <!-- PAGE 12: TOPIC 6 LESSON -->
+    <section class="page">
+      <div class="section-header">
+        <h2>Topic 6: Linear Inequalities &amp; Graphing</h2>
+        <span class="section-tag">Page 12 &bull; Symbols &amp; Practice A</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Symbol</th><th>Meaning</th><th>Circle on Number Line</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="math">&lt;</td><td>Less than</td><td>Open circle (&#9675;)</td></tr>
+          <tr><td class="math">&gt;</td><td>Greater than</td><td>Open circle (&#9675;)</td></tr>
+          <tr><td class="math">&le;</td><td>Less than or equal to</td><td>Closed/solid circle (&#9679;)</td></tr>
+          <tr><td class="math">&ge;</td><td>Greater than or equal to</td><td>Closed/solid circle (&#9679;)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note-box">
+        <strong>Crucial Rule:</strong> When you <strong>multiply or divide</strong> both sides of an inequality by a <strong>negative number</strong>, you must <strong>FLIP the inequality sign!</strong>
+      </div>
+
+      <h3>Practice A: Solve and Graph on the Number Line</h3>
+      <div class="grid-2">
+        <div class="problem-card">
+          <div class="problem-num">1. <span class="math">x + 4 &gt; 7</span></div>
+          <div class="work-space"></div>
+          <div class="number-line">
+            <svg width="260" height="36" viewBox="0 0 260 36">
+              <line x1="10" y1="18" x2="250" y2="18" stroke="#334155" stroke-width="2" />
+              <line x1="30" y1="12" x2="30" y2="24" stroke="#334155" /><line x1="80" y1="12" x2="80" y2="24" stroke="#334155" />
+              <line x1="130" y1="12" x2="130" y2="24" stroke="#334155" /><line x1="180" y1="12" x2="180" y2="24" stroke="#334155" />
+              <line x1="230" y1="12" x2="230" y2="24" stroke="#334155" />
+              <text x="30" y="34" font-size="10" text-anchor="middle">1</text><text x="80" y="34" font-size="10" text-anchor="middle">2</text>
+              <text x="130" y="34" font-size="10" text-anchor="middle">3</text><text x="180" y="34" font-size="10" text-anchor="middle">4</text>
+              <text x="230" y="34" font-size="10" text-anchor="middle">5</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-num">2. <span class="math">2x - 3 &le; 5</span></div>
+          <div class="work-space"></div>
+          <div class="number-line">
+            <svg width="260" height="36" viewBox="0 0 260 36">
+              <line x1="10" y1="18" x2="250" y2="18" stroke="#334155" stroke-width="2" />
+              <line x1="30" y1="12" x2="30" y2="24" stroke="#334155" /><line x1="80" y1="12" x2="80" y2="24" stroke="#334155" />
+              <line x1="130" y1="12" x2="130" y2="24" stroke="#334155" /><line x1="180" y1="12" x2="180" y2="24" stroke="#334155" />
+              <line x1="230" y1="12" x2="230" y2="24" stroke="#334155" />
+              <text x="30" y="34" font-size="10" text-anchor="middle">2</text><text x="80" y="34" font-size="10" text-anchor="middle">3</text>
+              <text x="130" y="34" font-size="10" text-anchor="middle">4</text><text x="180" y="34" font-size="10" text-anchor="middle">5</text>
+              <text x="230" y="34" font-size="10" text-anchor="middle">6</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-num">3. <span class="math">-3n &lt; 12</span> (Flip the sign!)</div>
+          <div class="work-space"></div>
+          <div class="number-line">
+            <svg width="260" height="36" viewBox="0 0 260 36">
+              <line x1="10" y1="18" x2="250" y2="18" stroke="#334155" stroke-width="2" />
+              <line x1="30" y1="12" x2="30" y2="24" stroke="#334155" /><line x1="80" y1="12" x2="80" y2="24" stroke="#334155" />
+              <line x1="130" y1="12" x2="130" y2="24" stroke="#334155" /><line x1="180" y1="12" x2="180" y2="24" stroke="#334155" />
+              <line x1="230" y1="12" x2="230" y2="24" stroke="#334155" />
+              <text x="30" y="34" font-size="10" text-anchor="middle">-6</text><text x="80" y="34" font-size="10" text-anchor="middle">-5</text>
+              <text x="130" y="34" font-size="10" text-anchor="middle">-4</text><text x="180" y="34" font-size="10" text-anchor="middle">-3</text>
+              <text x="230" y="34" font-size="10" text-anchor="middle">-2</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-num">4. <span class="math">-2y + 6 &ge; 10</span></div>
+          <div class="work-space"></div>
+          <div class="number-line">
+            <svg width="260" height="36" viewBox="0 0 260 36">
+              <line x1="10" y1="18" x2="250" y2="18" stroke="#334155" stroke-width="2" />
+              <line x1="30" y1="12" x2="30" y2="24" stroke="#334155" /><line x1="80" y1="12" x2="80" y2="24" stroke="#334155" />
+              <line x1="130" y1="12" x2="130" y2="24" stroke="#334155" /><line x1="180" y1="12" x2="180" y2="24" stroke="#334155" />
+              <line x1="230" y1="12" x2="230" y2="24" stroke="#334155" />
+              <text x="30" y="34" font-size="10" text-anchor="middle">-4</text><text x="80" y="34" font-size="10" text-anchor="middle">-3</text>
+              <text x="130" y="34" font-size="10" text-anchor="middle">-2</text><text x="180" y="34" font-size="10" text-anchor="middle">-1</text>
+              <text x="230" y="34" font-size="10" text-anchor="middle">0</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer"><span>Math 8 &bull; Linear Equations &amp; Inequalities</span><span>Page 12</span></div>
+    </section>
+
+    <!-- PAGE 13: TOPIC 6 EXTRA PRACTICE -->
+    <section class="page">
+      <div class="section-header">
+        <h2>Topic 6: Extra Inequality Practice</h2>
+        <span class="section-tag">Page 13 &bull; Practice B</span>
+      </div>
+
+      <h3>Solve Each Inequality (Show Every Step)</h3>
+      <div class="grid-2">
+        <div class="problem-card">
+          <div class="problem-num">5. <span class="math">m - 7 &lt; -2</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">Solution:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">6. <span class="math">4a &ge; 28</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">Solution:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">7. <span class="math">-5p &le; 30</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">Solution:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">8. <span class="math">3x + 4 &gt; 19</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">Solution:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">9. <span class="math">2(n - 3) &le; 8</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">Solution:<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">10. <span class="math">-4k + 5 &lt; 17</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">Solution:<span></span></div>
+        </div>
+      </div>
+
+      <div class="page-footer"><span>Math 8 &bull; Linear Equations &amp; Inequalities</span><span>Page 13</span></div>
+    </section>
+
+    <!-- PAGE 14: MIXED REVIEW -->
+    <section class="page">
+      <div class="section-header">
+        <h2>Mixed Unit Review</h2>
+        <span class="section-tag">Page 14 &bull; Test Prep</span>
+      </div>
+
+      <h3>Solve Each Equation or Inequality</h3>
+      <div class="grid-2">
+        <div class="problem-card">
+          <div class="problem-num">1. <span class="math">x - 14 = 29</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">x =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">2. <span class="math">-8m = 48</span></div>
+          <div class="work-space"></div>
+          <div class="answer-line">m =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">3. <span class="math">5x - 8 = 27</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">x =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">4. <span class="math">n / 5 + 4 = 10</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">n =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">5. <span class="math">3(2y - 1) = 21</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">y =<span></span></div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-num">6. <span class="math">-2x + 9 &ge; 3</span></div>
+          <div class="work-space tall"></div>
+          <div class="answer-line">Solution:<span></span></div>
+        </div>
+      </div>
+
+      <div class="page-footer"><span>Math 8 &bull; Linear Equations &amp; Inequalities</span><span>Page 14</span></div>
+    </section>
+
+    <!-- PAGE 15: SELF-CHECK & REFLECTION -->
+    <section class="page">
+      <div class="section-header">
+        <h2>Student Self-Assessment Checklist</h2>
+        <span class="section-tag">Page 15 &bull; Reflection</span>
+      </div>
+
+      <p>Check the box that best describes how confident you feel about each skill in this unit:</p>
+
+      <table class="checklist-table">
+        <thead>
+          <tr>
+            <th>Learning Target ("I can...")</th>
+            <th class="checkbox-col">Got It!</th>
+            <th class="checkbox-col">Almost</th>
+            <th class="checkbox-col">Need Help</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Translate word sentences into linear equations.</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td></tr>
+          <tr><td>Substitute a value to check if it is a solution.</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td></tr>
+          <tr><td>Solve one-step equations using inverse operations.</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td></tr>
+          <tr><td>Solve two-step equations (including division).</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td></tr>
+          <tr><td>Expand brackets using the distributive property.</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td></tr>
+          <tr><td>Model and solve real-life word problems.</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td></tr>
+          <tr><td>Solve linear inequalities (and flip the sign when needed).</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td></tr>
+          <tr><td>Graph inequalities accurately on a number line.</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td><td class="checkbox-col">&#9744;</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Notes / Questions to Ask My Teacher:</h3>
+      <div class="work-space tall" style="height:220px;"></div>
+
+      <div class="page-footer"><span>Math 8 &bull; Linear Equations &amp; Inequalities</span><span>Page 15</span></div>
+    </section>
+
+    <!-- ANSWER KEY (Toggleable) -->
+    <section class="page answer-key" id="answerKeyPage">
+      <div class="section-header">
+        <h2>Answer Key (Teacher &amp; Self-Check)</h2>
+        <span class="section-tag">Reference</span>
+      </div>
+      <div class="key-grid">
+        <div class="key-item">
+          <strong>Topic 1 (Pages 2–3):</strong>
+          1. x+7=19 &nbsp; 2. 4x=36 &nbsp; 3. 2x-5=13<br />
+          4. x/3+2=8 &nbsp; 5. x-9=14 &nbsp; 6. 3x+6=24<br />
+          7. Yes &nbsp; 8. No &nbsp; 9. Yes &nbsp; 10. Yes<br />
+          11. Yes &nbsp; 12. Yes &nbsp; 13. Yes &nbsp; 14. No
+        </div>
+        <div class="key-item">
+          <strong>Topic 2 (Pages 4–5):</strong>
+          1. 15 &nbsp; 2. 23 &nbsp; 3. -13 &nbsp; 4. 7<br />
+          5. -6 &nbsp; 6. 7 &nbsp; 7. -7 &nbsp; 8. 6<br />
+          9. 9 &nbsp; 10. -8 &nbsp; 11. 35 &nbsp; 12. -27<br />
+          13. -7 &nbsp; 14. 7 &nbsp; 15. -24 &nbsp; 16. 40
+        </div>
+        <div class="key-item">
+          <strong>Topic 3 (Pages 6–7):</strong>
+          1. x=7 &nbsp; 2. n=8 &nbsp; 3. y=-4<br />
+          4. p=-5 &nbsp; 5. a=3 &nbsp; 6. b=-3<br />
+          7. x=10 &nbsp; 8. m=20 &nbsp; 9. k=-9<br />
+          10. w=-12 &nbsp; 11. c=4 &nbsp; 12. d=4
+        </div>
+        <div class="key-item">
+          <strong>Topic 4 (Pages 8–9):</strong>
+          1. x=5 &nbsp; 2. n=8 &nbsp; 3. y=-11<br />
+          4. a=4 &nbsp; 5. k=1 &nbsp; 6. w=-5<br />
+          7. x=3 &nbsp; 8. m=4 &nbsp; 9. p=3<br />
+          10. a=8 &nbsp; 11. x=3 &nbsp; 12. n=4
+        </div>
+        <div class="key-item">
+          <strong>Topic 5 Word Problems (Pages 10–11):</strong>
+          1. 6 months &nbsp; 2. $12/ticket &nbsp; 3. 11 cm<br />
+          4. 23 &amp; 24 &nbsp; 5. 9 km &nbsp; 6. 12 candles<br />
+          7. 8 weeks &nbsp; 8. $35 per ticket
+        </div>
+        <div class="key-item">
+          <strong>Topic 6 Inequalities (Pages 12–13):</strong>
+          1. x &gt; 3 &nbsp; 2. x &le; 4 &nbsp; 3. n &gt; -4 &nbsp; 4. y &le; -2<br />
+          5. m &lt; 5 &nbsp; 6. a &ge; 7 &nbsp; 7. p &ge; -6<br />
+          8. x &gt; 5 &nbsp; 9. n &le; 7 &nbsp; 10. k &gt; -3
+        </div>
+        <div class="key-item">
+          <strong>Mixed Unit Review (Page 14):</strong>
+          1. x=43 &nbsp; 2. m=-6 &nbsp; 3. x=7<br />
+          4. n=30 &nbsp; 5. y=4 &nbsp; 6. x &le; 3
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function toggleAnswers() {
+      const key = document.getElementById("answerKeyPage");
+      const btn = document.getElementById("toggleKeyBtn");
+      key.classList.toggle("visible");
+      if (key.classList.contains("visible")) {
+        btn.textContent = "Hide Answer Key";
+        key.scrollIntoView({ behavior: "smooth" });
+      } else {
+        btn.textContent = "Show Answer Key";
+      }
+    }
+  </script>
+</body>
+</html>
